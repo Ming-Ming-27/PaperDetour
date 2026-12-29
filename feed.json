@@ -124,10 +124,10 @@
       "lane": "focus",
       "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
       "origin": "europepmc · 疗效评价与生存预测",
-      "zhTitle": "肝病放射学",
-      "lead": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
+      "zhTitle": "影像组学在肝病学中的应用",
+      "lead": "",
       "cue": "",
-      "basis": "题录线索",
+      "basis": "暂无可用摘要节选",
       "matches": [
         "europepmc 检索词 · imaging survival prediction",
         "BM25 命中 biomarker、imaging、radiomics、recurrence、response",
@@ -208,9 +208,9 @@
       "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
       "origin": "arxiv · 跨模态影像表征",
       "zhTitle": "GPT-6.3 Astra是否终止了医疗成像中任务特定模型的光环? 跨多种任务和数据集的经验研究",
-      "lead": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
+      "lead": "",
       "cue": "",
-      "basis": "题录线索",
+      "basis": "暂无可用摘要节选",
       "matches": [
         "arxiv 检索词 · multimodal medical imaging",
         "BM25 命中 image、imaging、medical、multimodal、segmentation",
@@ -227,10 +227,10 @@
       "lane": "focus",
       "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
       "origin": "europepmc · 疗效评价与生存预测",
-      "zhTitle": "《乳腺癌中具有人工智能的多式和多区域放射：临床应用、证据成熟性和翻译障碍的叙述性审查》。",
-      "lead": "这是对乳癌成像中的放射和人工智能的叙述性审查。",
+      "zhTitle": "",
+      "lead": "",
       "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
+      "basis": "中文题名待核对 · 摘要节选待核对",
       "matches": [
         "europepmc 检索词 · imaging survival prediction",
         "BM25 命中 imaging、radiomics、recurrence、response、risk",
@@ -307,16 +307,35 @@
       "lane": "focus",
       "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
       "origin": "europepmc · 疗效评价与生存预测",
-      "zhTitle": "PSMA-PET前列腺癌成像中的放射：对多式人工智能的挑战和未来方向。",
-      "lead": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
+      "zhTitle": "",
+      "lead": "",
       "cue": "",
-      "basis": "题录线索",
+      "basis": "中文题名待核对 · 暂无可用摘要节选",
       "matches": [
         "europepmc 检索词 · imaging survival prediction",
         "BM25 命中 biomarker、imaging、radiomics、response、risk",
         "E5 主题近邻 · 疗效评价与生存预测",
         "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
         "综合领域 BM25 · 第 16 位"
+      ]
+    },
+    {
+      "id": "268f70fda396768098e2",
+      "title": "JEPGeR: Joint-Embedding Prediction for 3D Fetal Brain MRI Generation from Radiology Reports",
+      "url": "https://arxiv.org/abs/2612.44194",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
+      "origin": "arxiv · 影像报告生成与事实核查",
+      "zhTitle": "",
+      "lead": "然而，由于获取方面的挑战、数据共享限制和临床覆盖面有限，具有代表性的三维(3D)数据集仍然很少。",
+      "cue": "",
+      "basis": "中文题名待核对 · 摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "arxiv 检索词 · radiology report generation",
+        "BM25 命中 accuracy、findings、generation、radiology、report",
+        "综合领域 BM25 · 第 6 位"
       ]
     },
     {
