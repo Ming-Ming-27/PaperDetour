@@ -1,0 +1,42 @@
+[
+  {
+    "id": "correspond",
+    "lane": "focus",
+    "question": "如何对齐两幅图像，又不强迫每个位置都有对应？",
+    "direct": "deformable medical image registration",
+    "problem": "dense correspondence unmatched regions",
+    "mechanism": "cost volume recurrent matching"
+  },
+  {
+    "id": "observe",
+    "lane": "focus",
+    "question": "两次观测结果不同，能否把真实变化、未检出和配错对象分开？",
+    "direct": "longitudinal imaging missed lesions",
+    "problem": "latent state imperfect detection",
+    "mechanism": "repeated observation detection probability"
+  },
+  {
+    "id": "evidence",
+    "lane": "learn",
+    "question": "答案正确时，如何辨别模型有没有使用指定证据？",
+    "direct": "grounded visual question answering",
+    "problem": "shortcut bias evidence dependence",
+    "mechanism": "counterfactual image perturbation"
+  },
+  {
+    "id": "links",
+    "lane": "wander",
+    "question": "隔行的人怎样发现同一种思路？",
+    "direct": "analogical problem solving",
+    "problem": "cross domain transfer",
+    "mechanism": "comparison analogical encoding"
+  },
+  {
+    "id": "world",
+    "lane": "wander",
+    "question": "系统说已经做完了，如何知道它说的是真的？",
+    "direct": "computer agents benchmark",
+    "problem": "task completion verification",
+    "mechanism": "execution based evaluation"
+  }
+]

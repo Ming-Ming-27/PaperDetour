@@ -1,0 +1,88 @@
+# PaperDetour
+
+**Discover a useful method before you know what to search for.**  
+从研究中遇到的困难出发，找到相邻领域可能借得上力的论文。先读原作者做了什么，再决定要不要看 AI 的联想。
+
+[中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
+
+Suppose a tracked object is present in observations one and three, but absent in two. Did it disappear? Did detection fail? Did matching fail? A search for longitudinal imaging surfaces follow-up studies. A search about imperfect observation also surfaces a paper on how ecologists estimate local extinction. **The two settings share a question. Their measurement assumptions differ.**
+
+## Try it in under a minute
+
+Clone or download the repository. Run from the folder containing this README with **Python 3.10+**. The core uses the standard library. No package installation, account, API key or model download is needed for the demo.
+
+```bash
+git clone https://github.com/Ming-Ming-27/PaperDetour.git
+cd PaperDetour
+python -m paperdetour demo
+```
+
+Open the printed path, `.detour/demo/index.html`, in your browser. Use `python3` on systems that require it. Add `--lang en` for English interface labels. The included reading notes are in Chinese. The 15 hand-picked papers contain original short notes and links, with no redistributed abstracts. This is a fixed walkthrough, not today's live feed.
+
+- **Focus** on one paper. **Learn** a transferable method. **Wander** into an unexpected field. The default is ten cards total. Three reading paths do not mean three required deep reads.
+- See the method first. Reveal the proposed link and its limits when ready. Leave a one-line note. Separate interest, expected learning and actual learning.
+- Save feedback locally and export it. Revisit old material when a new problem appears.
+
+```bash
+python -m paperdetour feedback feedback.json --out .detour/demo
+python -m paperdetour demo --limit 6
+python -m paperdetour revisit "dense correspondence" --out .detour/demo
+```
+
+## Start with an observation
+
+```bash
+python -m paperdetour plan examples/observation.json
+```
+
+The offline task in `.detour/plan/task.json` contains only the observation, hard constraints and instructions. Give the task to an independent model session or write a question bank yourself. See [the five sample questions](examples/questions.json). The three search fields are `direct` (domain terms), `problem` (the difficulty without method names), and `mechanism` (an operation used elsewhere). Keep competing explanations alive. Review drafts before they become subscriptions.
+
+Optional paid path: set `OPENAI_API_KEY` outside the project and add `--send-public` to the plan command. This sends the observation and constraints to OpenAI. Only use approved public inputs. It saves `draft.json` and a usage receipt. The draft does not trigger retrieval.
+
+## Run a real reading pool
+
+```bash
+python -m paperdetour read --questions examples/questions.json --only correspond --sources europepmc arxiv crossref --per-query 5
+```
+
+This makes up to nine public searches for the chosen question. Europe PMC covers biomedical records, arXiv covers preprints, and Crossref here is restricted to proceedings articles. Sources can rate-limit, omit abstracts, or provide incomplete coverage. One bounded page per query. The default window is 14 local calendar days. `--since YYYY-MM-DD` and `--until YYYY-MM-DD` override it. Only repeat the command on days you want a refresh. No daemon or scheduled delivery is installed.
+
+Prefer local data? Give `read` one or more of the following options. All paths are read-only inputs. Use a separate `--out` directory for independent projects.
+
+| Option | Accepted data |
+| --- | --- |
+| `--papers FILE` | JSON array. Only `title` required. Supply stable `id`, `url`, `doi`, `abstract`, `year`, `venue` and `fingerprint` if available. |
+| `--paperflow FILE` | PaperFlow SQLite database. Bibliographic fields only. |
+| `--fingerprints DIR` | Same Problem, Different Field repository or its data directory. Reads the mechanism without benchmark labels. |
+| `--catalyst FILE` | One Idea-Catalyst result JSON. Provisional title lookups only. |
+| `--cards FILE` | Checked output of the optional [abstract batch pipeline](docs/START_ZH.md#api). |
+
+Example, entirely offline:
+
+```bash
+python -m paperdetour read --questions examples/questions.json --papers examples/papers.json --out .detour/local
+python -m paperdetour feedback feedback.json --out .detour/local
+python -m paperdetour read --questions examples/questions.json --out .detour/local
+python -m paperdetour revisit "imperfect detection" --notes --out .detour/local
+```
+
+## How it works
+
+1. Merge paper records by ID, DOI, arXiv identifier or normalized title. Preserve retrieval paths. Similar titles and renamed preprints still need inspection.
+2. Keep the original text search and two optional expansions. BM25 over titles and abstracts supplies the direct route. Supplied problem descriptions, mechanism text and structural keywords enrich the other routes. Keep searching adjacent fields even when a solution already exists.
+3. Freeze the ranked matches before opening any reader feedback. Reserve room for distinct questions, remove explicit reads and shortlist up to 40 items. Preferences, feedback and diminishing returns for repeated questions affect final presentation. Set `--limit`, `--budget` and optionally `--preferences` with a local text file.
+4. Keep unselected papers. Explicitly read papers leave daily rotation but remain eligible for `revisit`. Only `revisit --notes` searches notes. Unanswered feedback is neutral.
+
+Inspect `retrieval.json`, `report.json`, `cards.json` and `index.html` under `.detour/daily`. The local pool persists. No automatic purge. A partial source failure writes `fetch.json` and exits with code 2. If all requests fail, the previous digest remains in place. Use a fresh folder for each experimental arm.
+
+## What we can claim
+
+This is **v0.1.0, a research prototype**. You can audit what the ranking saw, hide a proposed analogy and compare candidate sets. The observation or question bank can already contain bias. A reproducible demo does not establish scientific novelty, better reading outcomes or reduced cognitive bias. [Evaluation protocol and limitations](docs/EVALUATION.md).
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Keep local inputs and outputs private. The HTML embeds the records displayed. Browser storage is local to the browser and may be unavailable for files. Export before closing. No notes, private libraries or local models are required. No original research data or upstream corpora are included.
+
+Built with ideas from [Idea-Catalyst, Same Problem Different Field, Omakase and PaperFlow](docs/PRIOR_ART.md). This repository includes independent implementations, format adapters and a reader workflow. It does not bundle or execute those projects.

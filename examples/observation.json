@@ -1,0 +1,7 @@
+{
+  "observation": "One object is visible in the first and third observation but missing from the second.",
+  "constraints": [
+    "Only three observations are available.",
+    "Visibility varies over time."
+  ]
+}
