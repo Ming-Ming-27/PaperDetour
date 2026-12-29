@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-30",
+  "cards": [
+    {
+      "id": "9e408d15680013261146",
+      "title": "Geometry-Consistent Multimodal Abdominal Image Registration with Structural-Prior-Guided Pre-alignment",
+      "url": "https://arxiv.org/abs/2612.40438",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "如何对齐两幅图像，又不强迫每个位置都有对应？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "ead571651406ee9811f1",
+      "title": "FiT-QA: A Crop-Calendar Visual Question Answering Resource for Agricultural Document Understanding",
+      "url": "https://arxiv.org/abs/2612.38426",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "答案正确时，如何辨别模型有没有使用指定证据？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "cd369bc9a886ddb2b530",
+      "title": "DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use",
+      "url": "https://arxiv.org/abs/2612.32416",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "11af7bc4245ab8c3d11e",
+      "title": "Demystifying Cross-Domain Policy Adaptation with World Models",
+      "url": "https://arxiv.org/abs/2612.31964",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "隔行的人怎样发现同一种思路？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "7e186d5c6cbaece2251c",
+      "title": "What Does Temporomandibular Joint Arthroscopy Add Beyond Imaging? A Disorder-Based Narrative Review",
+      "url": "https://doi.org/10.20944/preprints202612.2775.v1",
+      "year": 2026,
+      "venue": "",
+      "lane": "focus",
+      "question": "两次观测结果不同，能否把真实变化、未检出和配错对象分开？",
+      "origin": "europepmc · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "021aa544424639e12d6e",
+      "title": "From Local Edits to Repository Closure: A Benchmark and Evolved Skills for LaTeX Authoring Agents",
+      "url": "https://arxiv.org/abs/2612.28517",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "f1badaed1f995a19d385",
+      "title": "On Confidence Estimation in Knowledge-Based Visual Question Answering",
+      "url": "https://arxiv.org/abs/2612.29107",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "答案正确时，如何辨别模型有没有使用指定证据？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "fcfb60e1862625d88761",
+      "title": "2CWAIL: Disentangling Suboptimality from Dynamics Mismatch in Cross-Domain Imitation Learning",
+      "url": "https://arxiv.org/abs/2612.38318",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "隔行的人怎样发现同一种思路？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "661c239b30f731e97871",
+      "title": "The Covert Capacity of Noncoherent Rayleigh-Fading Channels Under Forward and Reverse Relative Entropy Constraints",
+      "url": "https://arxiv.org/abs/2612.42295",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "两次观测结果不同，能否把真实变化、未检出和配错对象分开？",
+      "origin": "arxiv · 机制词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "92d4a176b5f89ea5406a",
+      "title": "Reg-UTTR, Uncertainty-Guided Test-Time Refinement for Image Registration.",
+      "url": "https://doi.org/10.1109/tbme.2026.3768587",
+      "year": 2026,
+      "venue": "IEEE transactions on bio-medical engineering",
+      "lane": "focus",
+      "question": "如何对齐两幅图像，又不强迫每个位置都有对应？",
+      "origin": "europepmc · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "a84c542e3275e97b21a8",
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "url": "https://arxiv.org/abs/2612.35593",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "792a69d3aa7b4b17a2da",
+      "title": "Defining the problem and generating ideas: SCAMPER and structured brainstorming",
+      "url": "https://doi.org/10.70413/yo-v04-i92-a14325",
+      "year": 2026,
+      "venue": "Yosh olimlar, Vol. 4, No. 92 (2026)",
+      "lane": "wander",
+      "question": "隔行的人怎样发现同一种思路？",
+      "origin": "crossref · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "c94f85af3fe7210d7365",
+      "title": "CUE: Cross-Perturbation Uncertainty-Aware Evidential Learning for Semi-Supervised Medical Image Segmentation.",
+      "url": "https://doi.org/10.1109/jbhi.2026.3766719",
+      "year": 2026,
+      "venue": "IEEE journal of biomedical and health informatics",
+      "lane": "learn",
+      "question": "答案正确时，如何辨别模型有没有使用指定证据？",
+      "origin": "europepmc · 机制词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "13d1f64d5df769d61dbd",
+      "title": "The Evaluator Within: Uncovering Emergent Self-Evaluation in Embodied Models",
+      "url": "https://arxiv.org/abs/2612.30320",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 机制词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "071d70bb2abb85cf168a",
+      "title": "What Dice Misses: Small-Lesion Loss in Compressed Whole-Body PET/CT Segmentation",
+      "url": "https://arxiv.org/abs/2612.35162",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "两次观测结果不同，能否把真实变化、未检出和配错对象分开？",
+      "origin": "arxiv · 领域词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "02d66e98a420f3a5832d",
+      "title": "Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models",
+      "url": "https://arxiv.org/abs/2612.41550",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "隔行的人怎样发现同一种思路？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "7db72b777e1502e29dcb",
+      "title": "CPE: Certified Partial Execution for Consensus-Based Program Selection",
+      "url": "https://arxiv.org/abs/2612.40978",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 机制词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "060cda3824ed99a45495",
+      "title": "High-Fidelity Dynamic 3D Reconstruction with Persistent Topology and Dense Correspondence",
+      "url": "https://arxiv.org/abs/2612.28722",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "如何对齐两幅图像，又不强迫每个位置都有对应？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "3f3ff5edb662ba85976a",
+      "title": "Task-Conditioned Reliability of Accelerated Magnetic Resonance Reconstruction: A Paired Audit of Local Contrast Transfer under Incomplete Fourier Samplin",
+      "url": "https://doi.org/10.21203/rs.3.rs-12241207/v1",
+      "year": 2026,
+      "venue": "",
+      "lane": "learn",
+      "question": "答案正确时，如何辨别模型有没有使用指定证据？",
+      "origin": "europepmc · 机制词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    },
+    {
+      "id": "187f2c58167a9201260f",
+      "title": "CAVAL: Calibrated Runtime Action Verification for LLM Agents without a Trusted Runtime Reference",
+      "url": "https://arxiv.org/abs/2612.41579",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "wander",
+      "question": "系统说已经做完了，如何知道它说的是真的？",
+      "origin": "arxiv · 问题词命中 · 题录，未核实迁移价值",
+      "cue": "只看题名，你会去原文里核对哪个假设？"
+    }
+  ],
+  "sources": [
+    "europepmc 13/15",
+    "crossref 15/15",
+    "arxiv 15/15"
+  ],
+  "demo": false
+}
