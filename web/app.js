@@ -70,7 +70,7 @@ async function usage(){
   if(!ownerAI)return;
   try {
     const q=await readJSON('quota');
-    $('quota').textContent='GPT-6.2 Sol 导读　今日 '+q.today+' / '+q.dailyLimit+' 次，累计 '+q.total+' / '+q.totalLimit+' 次。确认调用才占名额。';
+    $('quota').textContent='GPT-6.2 Sol 导读和图解共用额度　今日 '+q.today+' / '+q.dailyLimit+' 次，累计 '+q.total+' / '+q.totalLimit+' 次。读取已保存的内容不占名额。';
   }catch{$('quota').textContent='暂时无法读取调用次数。';}
 }
 function restore(card) {
@@ -206,10 +206,63 @@ function lookup(card,part){
   }
   return paperCache.get(k);
 }
-function edition(card){return readingHistory.get(card.id)||card.reading||{};}
+function edition(card){
+  const stored=readingHistory.get(card.id);
+  if(!stored||!card.reading)return card.reading||stored||{};
+  // Keep the checked edition, including its original source and figure.
+  if(card.reading.translation)return {...stored,...card.reading,generated:!!card.reading.generated};
+  return {...card.reading,...stored};
+}
 function hasReading(card){return !!str(edition(card).translation);}
-function figureView(card,info,url){
-  const foldout=fold(info.figure?'图 1 · 查看原图与图注':'图 1 · 查找原文插图');
+function figureDetails(card,fig,canRequest){
+  const area=make('div');
+  area.setAttribute('role','status');
+  function render(){
+    const {figureNote,figureUrl,figureCaption,figureCaptionZh}=edition(card);
+    const source=publicLink(figureUrl);
+    const matches=source&&(!fig||(source===publicLink(fig.url)&&str(figureCaption)===str(fig.caption)));
+    const en=str(fig?.caption)||(matches?str(figureCaption):'');
+    const zh=str(fig?.captionZh)||(matches?str(figureCaptionZh):'');
+    area.replaceChildren();
+    if(zh)paragraph(area,'图注翻译',zh);
+    if(en){
+      const original=make('p',en,'caption');
+      original.lang='en';
+      if(zh){
+        const english=fold('英文原图注');
+        english.append(original);
+        area.append(english);
+      }else area.append(original);
+    }
+    if(!matches&&(str(figureNote)||str(figureCaptionZh))){
+      area.append(make('p','当前图源或图注与保存时不一致，暂不展示旧版内容。','helper'));
+      if(source)area.append(link(source,'核对生成时的图 1'));
+      return;
+    }
+    if(matches&&str(figureNote))paragraph(area,'AI 看图解读',figureNote);
+    if(!fig&&source)area.append(link(source,'查看生成时的图 1'));
+  }
+  render();
+  if(str(edition(card).figureNote)||!canRequest||!hasReading(card))return area;
+  const message=make('span','','helper');
+  const ask=action('解读图 1',async()=>{
+    if(batchActive){message.textContent='请等批量导读结束后再试。';return;}
+    if(str(edition(card).figureNote)){render();return;}
+    if(!confirm('将本篇公开题名、摘要、图 1 原图和图注发送给 GPT-6.2 Sol。按 API 用量计费，与导读共用每日额度。不会发送个人笔记或评分。继续吗？'))return;
+    ask.disabled=true;
+    message.textContent='正在核对并解读图 1…';
+    const result=await requestGuide(card,true);
+    if(str(edition(card).figureNote))render();
+    else{
+      message.textContent=result.error||'未取得可核对的图解，请查看原图。';
+      ask.disabled=false;
+    }
+  });
+  area.append(ask,message);
+  return area;
+}
+function figureView(card,info,url,onDemand){
+  const foldout=fold(info.figureNote?'图 1 · 查看原图与 AI 解读':info.figure||info.figureCaptionZh?'图 1 · 查看原图与图注':'图 1 · 查找原文插图');
   foldout.className='paper-figure';
   const box=make('div');
   foldout.append(box);
@@ -218,10 +271,11 @@ function figureView(card,info,url){
     if(!foldout.open||loaded)return;
     loaded=true;
     box.textContent='正在核对图号…';
-    const fig=info.figure||await lookup(card,'figure').then(x=>x.figure).catch(()=>null);
+    const fig=info.figure||(onDemand&&await lookup(card,'figure').then(x=>x.figure).catch(()=>null));
     box.replaceChildren();
     if(!fig){
       box.append(make('p','暂未取得可确认的图 1。','helper'));
+      box.append(figureDetails(card,null,false));
       if(url)box.append(link(url,'打开原文查看图表'));
       return;
     }
@@ -238,7 +292,7 @@ function figureView(card,info,url){
       box.append(anchor);
       img.src=imageURL;
     }
-    if(str(fig.caption)) box.append(make('p',fig.caption,'caption'));
+    box.append(figureDetails(card,fig,!!imageURL&&ownerAI&&onDemand&&!showHistory));
     if(origin)box.append(link(origin,(imageURL?'在原文核对图 1':'到原文查看整张图 1')+' · '+str(fig.source)));
   });
   return foldout;
@@ -321,7 +375,7 @@ function readingPanel(card,url){
       panel.disconnect=()=>lazy.disconnect();
     }
   }
-  if(info.figure||onDemand)panel.append(figureView(card,info,url));
+  if(info.figure||info.figureNote||info.figureCaptionZh||onDemand)panel.append(figureView(card,info,url,onDemand));
   if(hasFacts||onDemand){
     const resources=make('div','','resources');
     resources.append(make('strong','复现资源'));
@@ -341,15 +395,16 @@ function readingPanel(card,url){
 const running = new Set();
 let batchActive=false;
 let stopBatch=false;
-async function requestGuide(card){
-  if(summaries.has(card.id))return {summary:summaries.get(card.id)};
+async function requestGuide(card,figure=false){
+  if(figure?str(edition(card).figureNote):summaries.has(card.id))return {summary:summaries.get(card.id)};
   if(running.has(card.id))return {error:'这篇正在生成。'};
   running.add(card.id);
   try{
-    const r=await fetch('/paperdetour/explain',{method:'POST',credentials:'same-origin',redirect:'error',headers,body:JSON.stringify({id:card.id})});
+    const payload=figure?{id:card.id,figure:true}:{id:card.id};
+    const r=await fetch('/paperdetour/explain',{method:'POST',credentials:'same-origin',redirect:'error',headers,body:JSON.stringify(payload)});
     const data=await r.json();
     if(!r.ok||!str(data.summary))return {error:str(data.error)||'未获得可核验的导读。',halt:![409,422].includes(r.status)};
-    if(data.reading)readingHistory.set(card.id,data.reading);
+    if(data.reading)readingHistory.set(card.id,{...readingHistory.get(card.id),...data.reading});
     summaries.set(card.id,data.summary);
     if(!feedback.has(card.id)) save(restore(card));
     return {summary:data.summary};
@@ -370,7 +425,7 @@ $('batch').addEventListener('click',async()=>{
   if(batchActive){stopBatch=true;$('batch').textContent='当前一篇完成后停止';return;}
   if(!ownerAI||showHistory)return;
   const items=batchSelection();
-  if(!items.length || !confirm('将依次请求 '+items.length+' 篇公开论文的摘要全译与方法导读。只把标题和公开摘要发送给 GPT-6.2 Sol，按 API 用量计费，不发送笔记或评分。每天最多 10 次。继续吗？'))return;
+  if(!items.length || !confirm('将依次请求 '+items.length+' 篇公开论文的摘要全译与方法导读。发送给 GPT-6.2 Sol 的内容包括公开题名、摘要和能取得的图 1 原图及图注。按 API 用量计费，不发送笔记或评分。每天最多 10 次。继续吗？'))return;
   batchActive=true;
   stopBatch=false;
   let success=0,done=0,reason='';
@@ -424,7 +479,7 @@ function tools(card, url) {
     answer.setAttribute('role', 'status');
     const ask = action('生成摘要全译与导读', async () => {
       if(batchActive){answer.textContent='本期导读正在生成。';return;}
-      if(!confirm('用 GPT-6.2 Sol 翻译本篇完整摘要并提取方法和结果，可能产生 API 费用。不发送笔记、身份或评分。继续吗？'))return;
+      if(!confirm('用 GPT-6.2 Sol 翻译本篇完整摘要并提取方法和结果。将发送公开题名、摘要和能取得的图 1 原图及图注，按 API 用量计费。不发送笔记、身份或评分。继续吗？'))return;
       ask.disabled=true;
       answer.textContent='正在核对公开摘要…';
       const result=await requestGuide(card);
@@ -432,6 +487,7 @@ function tools(card, url) {
         const el=area.closest('article');
         const prev=el?.querySelector('.reading-panel');
         if(prev){prev.disconnect?.();prev.replaceWith(readingPanel(card,url));}
+        el?.querySelector('.inclusion')?.replaceWith(inclusion(card));
         el?.querySelectorAll('.basis,.lead').forEach(n=>n.remove());
         answer.textContent=result.summary;ask.textContent='已保存双语导读';
       }
@@ -443,6 +499,18 @@ function tools(card, url) {
   return area;
 }
 
+function inclusion(card){
+  const note=str(edition(card).inclusionNote);
+  const hints=fold('为什么入选？');
+  hints.className='inclusion';
+  hints.hidden=![note,card.origin,card.question,card.bridge,card.boundary].some(str);
+  if(note)hints.append(make('p',note));
+  paragraph(hints,'命中路径',card.origin);
+  paragraph(hints,'检索问题',card.question);
+  paragraph(hints,'迁移猜想 · 待验证',card.bridge);
+  paragraph(hints,'适用边界',card.boundary);
+  return hints;
+}
 function paper(card, index) {
   const row = restore(card);
   const el = make('article', '', card.lane);
@@ -472,14 +540,7 @@ function paper(card, index) {
     prompt.append(make('strong', {focus:'精读线索',learn:'方法借鉴',wander:'想一想'}[card.lane]),document.createTextNode(card.cue));
     el.append(prompt);
   }
-  if ([card.question, card.bridge, card.boundary].some(str)) {
-    const hints = fold('为什么入选？');
-    paragraph(hints,'命中路径',card.origin);
-    paragraph(hints, '检索问题', card.question);
-    paragraph(hints, '迁移猜想 · 待验证', card.bridge);
-    paragraph(hints, '适用边界', card.boundary);
-    el.append(hints);
-  }
+  el.append(inclusion(card));
   if(summaries.has(card.id))el.append(guideArea(card));
   el.append(noteControls(row));
   const bottom = make('div', '', 'row end');
