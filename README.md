@@ -7,13 +7,22 @@
 
 ## 每日检索 · Daily retrieval
 
-[当前 11 个主题、英文词与依据](examples/topics.json) · [完整检索说明](docs/DAILY.zh.md) · [运行日志](https://github.com/Ming-Ming-27/PaperDetour/actions/workflows/reading.yml)
+[查阅全部检索词、排序词和文献依据](docs/VOCABULARY.zh.md) · [主题源文件](examples/topics.json) · [完整检索说明](docs/DAILY.zh.md) · [运行日志](https://github.com/Ming-Ming-27/PaperDetour/actions/workflows/reading.yml)
 
-公开每日版并行收集主题检索、重点来源、相似论文和施引论文。综合 BM25 与 E5 排序，浏览器在选读时才加入个人反馈。下方五问题示例用于复现实验。
+**每天先找论文，选读时才看个人反馈。** 在[阅读页](https://mingzeze.com/paperdetour)展开「本期检索范围」，可以看到检索词、各路返回条数、去重结果和 E5 是否启用。卡片的「为什么入选？」解释这篇论文与主题的联系。
+
+| 环节 | 每日版实际执行的工作 |
+| --- | --- |
+| 扩大候选池 | 近 14 天，按 [14 组领域词与 10 组补充词](examples/topics.json)检索。另查[重点期刊、会议和预印本分类](paperdetour/venues.py)，通过 [PubMed、Semantic Scholar 和 Europe PMC](paperdetour/neighbors.py)寻找相似论文和引用公开样本的新论文。 |
+| 选出共享论文 | [综合领域 BM25 与分主题排序](paperdetour/hybrid.py)并行。分主题排序结合词语匹配、[E5](paperdetour/dense.py) 语义相似度、公开样本和来源。预选最多 40 篇，保留最多 20 篇，给三个阅读方向留位，减少近似内容连续出现。 |
+| 阅读卡 | 公共任务提供题录和预览。站主打开当期阅读页后，浏览器自动补齐缺失的摘要翻译与导读。主业看证据，同行看可借用的设计，杂谈看有趣的发现。站点私有后端独立部署。 |
+| 选读和反馈 | [阅读器](web/app.js)默认显示 10 篇。登录后，浏览器用同题反馈和读者肯定过的论文题名微调顺序。笔记留作回查。 |
+
+中文问题是阅读提示。每日检索使用维护好的英文词组和公开样本，不根据聊天记忆临时推演问题。下方的五问题示例用于本地实验。
 
 ## 技术路线图 · Method
 
-![从观察和约束出发，按领域、共同问题和方法机制三路检索。固定候选之后，反馈只调整阅读顺序，导读回到原文找依据。](docs/architecture.svg)
+![从多路检索、去重与混合排序，到固定候选、阅读导读和个人反馈。](docs/architecture.svg)
 
 [放大路线图](docs/architecture.svg) · [技术报告](docs/REPORT.zh.md) · [评测设计与基线](docs/EVALUATION.md)
 
@@ -23,12 +32,12 @@
 
 | 参考工作 | 借鉴的做法 | PaperDetour 的改动 |
 | --- | --- | --- |
-| [Idea-Catalyst](https://arxiv.org/abs/2603.12226) 与 [FirstResearch](https://arxiv.org/abs/2607.05682) | 从研究困难拆出问题和可检验的解释 | 只给拆题阶段观察和硬约束。问题表由人核对，已有解法也继续找替代路线。 |
-| [Same Problem, Different Field](https://arxiv.org/abs/2609.07595) 与 [BM25](https://doi.org/10.1561/1500000019) | 关注不同领域共用的计算结构，以文本相关性检索 | 原领域、共同问题和方法机制分路检索。保留直接检索作为对照，每篇可追溯到具体命中路径。 |
+| [Idea-Catalyst](https://arxiv.org/abs/2603.12226) 与 [FirstResearch](https://arxiv.org/abs/2607.05682) | 从研究困难拆出问题和可检验的解释 | 本地拆题只给观察和硬约束。问题表由人核对，已有解法也继续找替代路线。 |
+| [Same Problem, Different Field](https://arxiv.org/abs/2609.07595) 与 [BM25](https://doi.org/10.1561/1500000019) | 关注不同领域共用的计算结构，以文本相关性检索 | 本地可按原领域、共同问题和方法机制分路查找。每日版保留独立的综合领域匹配，允许论文在没有命中具体问题时进入候选。 |
 | [Omakase](https://arxiv.org/abs/2604.08898) 与 [PaperFlow](https://arxiv.org/abs/2606.07454) | 减少已知信息，串起每日阅读与反馈 | 先固定候选，再有限度地调整顺序。分开记录兴趣、预期学习与实际收获，保留探索方向。 |
-| [SOLVENT](https://doi.org/10.1145/3274300) 与 [PaperWeaver](https://doi.org/10.1145/3613904.3642196) | 结构化读论文，把新文章与已有知识联系起来 | 把方法和结果与证据边界、复现资源分开。可写一句再读线索并主动回查。自动关联旧论文仍待实现。 |
+| [SOLVENT](https://doi.org/10.1145/3274300) 与 [PaperWeaver](https://doi.org/10.1145/3613904.3642196) | 结构化读论文，把新文章与已有知识联系起来 | 把方法和结果与证据边界、复现资源分开。阅读器会提示和旧论文题名的共同词，尚不能据此判断两篇工作的方法是否可以互用。 |
 
-[逐项出处、上游仓库与许可、实际依赖、已测范围和待比较工具](docs/PRIOR_ART.md)　上表描述设计与实现差异。当前代码独立实现 BM25 并兼容三类外部输出文件。我们没有运行所有上游系统的完整流程，也没有证明延后偏好能提高科研收益。
+[逐项出处、上游仓库与许可、实际依赖、已测范围和待比较工具](docs/PRIOR_ART.md)　项目自行实现选文逻辑，使用现成的预训练模型和文献接口，另支持三类上游文件导入。没有用读者反馈训练模型。尚未完成与各上游系统的端到端对照，延后偏好能否提高科研收益仍待验证。
 
 ## Why a detour?
 
@@ -44,7 +53,7 @@ A [classic survey](https://www.sciencedirect.com/science/article/abs/pii/S026288
 
 ## Reading and feedback
 
-Focus on your field, learn a transferable method, or wander into an unexpected field. Feedback changes the order of a fixed set of candidates. A note stays available for later recall. A guide draws on the paper's title and abstract, without the reader's ratings or notes.
+Focus on your field, learn a transferable method, or wander into an unexpected field. Feedback changes the order of a fixed set of candidates. A note stays available for later recall. The optional web guide uses the public title and abstract and can include Figure 1 and its caption when available. It receives no personal ratings or notes.
 
 [How to use the reader and where it runs](docs/START_ZH.md#reader) · [What prior systems contributed](docs/PRIOR_ART.md)
 
@@ -70,7 +79,7 @@ python -m paperdetour demo --limit 6
 python -m paperdetour revisit "dense correspondence" --out .detour/demo
 ```
 
-## Start with an observation
+## Start a local experiment with an observation
 
 ```bash
 python -m paperdetour plan examples/observation.json
@@ -78,9 +87,11 @@ python -m paperdetour plan examples/observation.json
 
 The offline task in `.detour/plan/task.json` contains only the observation, hard constraints and instructions. Give the task to an independent model session or write a question bank yourself. See [the five sample questions](examples/questions.json). The three search fields are `direct` (domain terms), `problem` (the difficulty without method names), and `mechanism` (an operation used elsewhere). Keep competing explanations alive. Review drafts before they become subscriptions.
 
-Optional paid path: set `OPENAI_API_KEY` outside the project and add `--send-public` to the plan command. This sends the observation and constraints to OpenAI. Only use approved public inputs. It saves `draft.json` and a usage receipt. The draft does not trigger retrieval.
+For the optional paid path, set `OPENAI_API_KEY` outside the project and add `--send-public` to the plan command. This sends the observation and constraints to OpenAI. Only use approved public inputs. It saves `draft.json` and a usage receipt. The draft does not trigger retrieval.
 
-## Run a real reading pool
+## Run a local reading pool with live sources
+
+The local `read` command uses your question bank and a persistent pool. The [hosted job](.github/workflows/reading.yml) runs [`paperdetour.webfeed`](paperdetour/webfeed.py) on a fresh public pool, using [topics.json](examples/topics.json), venue searches, paper neighbours, forward citations, BM25 and optional E5 embeddings.
 
 ```bash
 python -m paperdetour read --questions examples/questions.json --only correspond --sources europepmc arxiv crossref --per-query 5
@@ -98,7 +109,7 @@ Prefer local data? Give `read` one or more of the following options. All paths a
 | `--catalyst FILE` | One Idea-Catalyst result JSON. Provisional title lookups only. |
 | `--cards FILE` | Checked output of the optional [abstract batch pipeline](docs/START_ZH.md#api). |
 
-Example, entirely offline:
+The following example runs entirely offline.
 
 ```bash
 python -m paperdetour read --questions examples/questions.json --papers examples/papers.json --out .detour/local
@@ -107,7 +118,7 @@ python -m paperdetour read --questions examples/questions.json --out .detour/loc
 python -m paperdetour revisit "imperfect detection" --notes --out .detour/local
 ```
 
-## How it works
+## How the local reader works
 
 1. Merge paper records by ID, DOI, arXiv identifier or normalized title. Preserve retrieval paths. Similar titles and renamed preprints still need inspection.
 2. Keep the original text search and two optional expansions. BM25 over titles and abstracts supplies the direct route. Supplied problem descriptions, mechanism text and structural keywords enrich the other routes. Keep searching adjacent fields even when a solution already exists.
