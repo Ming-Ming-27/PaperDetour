@@ -192,6 +192,152 @@ function noteControls(row) {
   return box;
 }
 
+
+const readingHistory=new Map();
+const paperCache=new Map();
+function lookup(card,part){
+  const k=part+':'+card.id;
+  if(!paperCache.has(k)){
+    const job=readJSON(part+'?id='+encodeURIComponent(card.id)).then(x=>{
+      if(x.id!==card.id)throw Error();
+      return x;
+    }).catch(e=>{paperCache.delete(k);throw e;});
+    paperCache.set(k,job);
+  }
+  return paperCache.get(k);
+}
+function edition(card){return readingHistory.get(card.id)||card.reading||{};}
+function hasReading(card){return !!str(edition(card).translation);}
+function figureView(card,info,url){
+  const foldout=fold(info.figure?'图 1 · 查看原图与图注':'图 1 · 查找原文插图');
+  foldout.className='paper-figure';
+  const box=make('div');
+  foldout.append(box);
+  let loaded=false;
+  foldout.addEventListener('toggle',async()=>{
+    if(!foldout.open||loaded)return;
+    loaded=true;
+    box.textContent='正在核对图号…';
+    const fig=info.figure||await lookup(card,'figure').then(x=>x.figure).catch(()=>null);
+    box.replaceChildren();
+    if(!fig){
+      box.append(make('p','暂未取得可确认的图 1。','helper'));
+      if(url)box.append(link(url,'打开原文查看图表'));
+      return;
+    }
+    const origin=publicLink(fig.url)||url;
+    const imageURL=publicLink(fig.image)||(/^data:image\/webp;base64,[\w+/=]+$/.test(fig.image)?fig.image:'');
+    if(imageURL){
+      const img=document.createElement('img');
+      img.alt='图 1 · '+str(card.zhTitle||card.title);
+      img.referrerPolicy='no-referrer';
+      img.loading='lazy';
+      const anchor=link(origin,'');
+      anchor.append(img);
+      img.addEventListener('error',()=>anchor.replaceWith(make('p','原图加载失败，可以打开下方来源查看。','helper')));
+      box.append(anchor);
+      img.src=imageURL;
+    }
+    if(str(fig.caption)) box.append(make('p',fig.caption,'caption'));
+    if(origin)box.append(link(origin,(imageURL?'在原文核对图 1':'到原文查看整张图 1')+' · '+str(fig.source)));
+  });
+  return foldout;
+}
+function readingPanel(card,url){
+  const info=edition(card);
+  const panel=make('section','','reading-panel');
+  const inIssue=currentCards.some(item=>item.id===card.id);
+  const onDemand=owner&&!sampleMode&&inIssue;
+  const english=str(info.abstract)||str(card.abstract);
+  const chinese=str(info.translation);
+  const hasFacts=!!str(info.method);
+  if(!hasFacts&&!english&&!onDemand)return panel;
+  const nav=make('div','','modes');
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','阅读方式');
+  const body=make('div','','reading-body');
+  const buttons=new Map();
+  let latest=0;
+  const mode=(key,name)=>{
+    const b=action(name,()=>display(key));
+    buttons.set(key,b);nav.append(b);
+  };
+  if(hasFacts)mode('facts','研究概览');
+  if(chinese)mode('zh','中文摘要');
+  if(english||onDemand)mode('en','原文摘要');
+  if(chinese&&english)mode('both','中英对照');
+  async function display(kind){
+    const job=++latest;
+    for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(kind===key));
+    body.replaceChildren();
+    if(kind==='facts'){
+      paragraph(body,'背景',info.background);
+      paragraph(body,'目的',info.purpose);
+      paragraph(body,'方法',info.method);
+      paragraph(body,'关键结果',info.finding);
+      paragraph(body,'适用边界',info.boundary);
+      body.append(make('div',info.generated?'AI 根据摘要生成 · 适用边界含解读':'依据公开摘要整理 · 适用边界含解读','credit'));
+    }else{
+      if(kind==='zh'||kind==='both'){
+        body.append(make('p',chinese,'abstract-zh'));
+        body.append(make('div','摘要全译 · AI 翻译，术语和数值请对照原文','credit'));
+      }
+      if(kind==='en'||kind==='both'){
+        let content=english,source=str(info.source),partial=false;
+        if(!content&&onDemand){
+          body.textContent='正在获取原文摘要…';
+          const result=await lookup(card,'abstract').catch(()=>null);
+          if(job!==latest)return;
+          body.replaceChildren();
+          if(result){content=str(result.text);source=str(result.source);partial=result.partial===true;}
+        }
+        if(content){
+          if(partial)body.append(make('p','来源只返回了片段，以下内容可能不完整。','helper'));
+          const txt=make('p',content,'abstract-en');txt.lang='en';body.append(txt);
+          if(url)body.append(link(url,'核对原文'+(source?' · '+source:'')));
+        }else{
+          body.append(make('p','暂未获得完整摘要。请在原文核对研究方法与结果。','helper'));
+          if(url)body.append(link(url,'打开原文'));
+          if(onDemand)body.append(action('重试',()=>display('en')));
+        }
+      }
+    }
+  }
+  panel.append(nav,body);
+  if(hasFacts)display('facts');
+  else if(english)display('en');
+  else if(onDemand){
+    const open=action('读取原文摘要 · 无需模型',()=>display('en'));
+    open.className='load-source';
+    body.append(open);nav.hidden=true;
+    if('IntersectionObserver' in window){
+      const lazy=new IntersectionObserver(changes=>{
+        if(changes.some(e=>e.isIntersecting)){
+          lazy.disconnect();
+          if(latest===0)display('en');
+        }
+      },{rootMargin:'120px'});
+      lazy.observe(body);
+      panel.disconnect=()=>lazy.disconnect();
+    }
+  }
+  if(info.figure||onDemand)panel.append(figureView(card,info,url));
+  if(hasFacts||onDemand){
+    const resources=make('div','','resources');
+    resources.append(make('strong','复现资源'));
+    const urls=[...new Set([...(Array.isArray(info.links)?info.links.filter(v=>typeof v==='string'):[]),...(english.match(/https:\/\/[^\s<>"\]]+/g)||[])].map(u=>publicLink(u.replace(/[.,;)]*$/g,''))).filter(Boolean))];
+    let total=0;
+    for(const href of urls){
+      const host=new URL(href).hostname;
+      if(!['github.com','gitlab.com','huggingface.co','zenodo.org','osf.io','www.kaggle.com','figshare.com'].includes(host))continue;
+      resources.append(link(href,host+' ↗'));total++;
+    }
+    if(!total)resources.append(document.createTextNode(str(info.resourceNote)||'暂未核实代码、数据或权重链接'));
+    panel.append(resources);
+  }
+  return panel;
+}
+
 const running = new Set();
 let batchActive=false;
 let stopBatch=false;
@@ -203,6 +349,7 @@ async function requestGuide(card){
     const r=await fetch('/paperdetour/explain',{method:'POST',credentials:'same-origin',redirect:'error',headers,body:JSON.stringify({id:card.id})});
     const data=await r.json();
     if(!r.ok||!str(data.summary))return {error:str(data.error)||'未获得可核验的导读。',halt:![409,422].includes(r.status)};
+    if(data.reading)readingHistory.set(card.id,data.reading);
     summaries.set(card.id,data.summary);
     if(!feedback.has(card.id)) save(restore(card));
     return {summary:data.summary};
@@ -210,20 +357,20 @@ async function requestGuide(card){
   finally{running.delete(card.id);void usage();}
 }
 function batchSelection(){
-  return entries.filter(({el,card})=>!el.hidden&&!summaries.has(card.id)&&!running.has(card.id)).slice(0,10);
+  return entries.filter(({el,card})=>!el.hidden&&!hasReading(card)&&!summaries.has(card.id)&&!running.has(card.id)).slice(0,10);
 }
 function updateBatch(){
   $('batch').hidden=!ownerAI || showHistory;
   if(batchActive)return;
   const num=batchSelection().length;
   $('batch').disabled=!num;
-  $('batch').textContent=num?'生成本期导读 · '+num+' 篇':'可见导读已齐';
+  $('batch').textContent=num?'补齐双语导读 · '+num+' 篇':'无需补充导读';
 }
 $('batch').addEventListener('click',async()=>{
   if(batchActive){stopBatch=true;$('batch').textContent='当前一篇完成后停止';return;}
   if(!ownerAI||showHistory)return;
   const items=batchSelection();
-  if(!items.length || !confirm('将依次请求 '+items.length+' 篇公开论文的中文导读。只把标题和公开摘要发送给 GPT-6.2 Sol，按 API 用量计费，不发送笔记或评分。每天最多 10 次。继续吗？'))return;
+  if(!items.length || !confirm('将依次请求 '+items.length+' 篇公开论文的摘要全译与方法导读。只把标题和公开摘要发送给 GPT-6.2 Sol，按 API 用量计费，不发送笔记或评分。每天最多 10 次。继续吗？'))return;
   batchActive=true;
   stopBatch=false;
   let success=0,done=0,reason='';
@@ -272,16 +419,22 @@ function tools(card, url) {
     });
     area.append(copy, link('https://chatgpt.com/', '打开 ChatGPT'), manual);
   }
-  if (ownerAI && !summaries.has(card.id) && currentCards.some(item=>item.id===card.id)) {
+  if (ownerAI && !hasReading(card) && !summaries.has(card.id) && currentCards.some(item=>item.id===card.id)) {
     const answer = make('div', '', 'answer');
     answer.setAttribute('role', 'status');
-    const ask = action('生成私人导读', async () => {
+    const ask = action('生成摘要全译与导读', async () => {
       if(batchActive){answer.textContent='本期导读正在生成。';return;}
-      if(!confirm('用 GPT-6.2 Sol 解读本篇公开标题和摘要，可能产生 API 费用。不发送笔记、身份或评分。继续吗？'))return;
+      if(!confirm('用 GPT-6.2 Sol 翻译本篇完整摘要并提取方法和结果，可能产生 API 费用。不发送笔记、身份或评分。继续吗？'))return;
       ask.disabled=true;
       answer.textContent='正在核对公开摘要…';
       const result=await requestGuide(card);
-      if(result.summary){answer.textContent=result.summary;ask.textContent='已保存私人导读';}
+      if(result.summary){
+        const el=area.closest('article');
+        const prev=el?.querySelector('.reading-panel');
+        if(prev){prev.disconnect?.();prev.replaceWith(readingPanel(card,url));}
+        el?.querySelectorAll('.basis,.lead').forEach(n=>n.remove());
+        answer.textContent=result.summary;ask.textContent='已保存双语导读';
+      }
       else{answer.textContent=result.error;ask.disabled=false;}
       updateBatch();
     });
@@ -302,17 +455,19 @@ function paper(card, index) {
   heading.dir = 'auto';
   el.append(meta, heading);
   if(str(card.zhTitle)) el.append(make('p',str(card.title),'original'));
-  if(str(card.basis))el.append(make('span',str(card.basis),'basis'));
-  if(str(card.lead))el.append(make('p',str(card.lead),'lead'));
-  paragraph(el, '研究问题', card.problem);
-  paragraph(el, '方法与发现', card.mechanism);
-
-  if (str(card.abstract)) {
-    const abs = fold('展开摘要');
-    abs.append(make('p', card.abstract));
-    el.append(abs);
+  if(!edition(card).method){
+    if(str(card.basis))el.append(make('span',str(card.basis).replace('摘要导读','速览 · 非完整摘要'),'basis'));
+    if(str(card.lead))el.append(make('p',str(card.lead),'lead'));
+    paragraph(el, '研究问题', card.problem);
+    paragraph(el, '方法与发现', card.mechanism);
   }
-  if(str(card.cue)&&!card.cue.startsWith('只看题名，')){
+  el.append(readingPanel(card,url));
+  if(!owner&&!sampleMode&&!str(card.abstract)){
+    const hint=make('p','','login-reading');
+    hint.append(link('/paperdetour/owner','站主登录查看原文摘要与图表'));
+    el.append(hint);
+  }
+  if(str(card.cue)&&!card.cue.startsWith('只看题名，')&&!hasReading(card)){
     const prompt=make('p','','cue');
     prompt.append(make('strong', {focus:'精读线索',learn:'方法借鉴',wander:'想一想'}[card.lane]),document.createTextNode(card.cue));
     el.append(prompt);
@@ -382,6 +537,7 @@ function draw(){
     });
   }
   if(q)cards=cards.filter(c=>[c.title,c.zhTitle,c.lead,c.question,feedback.get(c.id)?.note].some(v=>str(v).toLowerCase().includes(q)));
+  for(const {el} of entries)el.querySelector('.reading-panel')?.disconnect?.();
   entries=cards.map(paper);
   $('papers').replaceChildren(...entries.map(x=>x.el));
   $('filters').replaceChildren();
@@ -412,10 +568,12 @@ async function start() {
   try{
     sampleMode=new URLSearchParams(location.search).get('sample')==='1';
     if(sampleMode){$('sample-toggle').href='/paperdetour';$('sample-toggle').textContent='返回每日一读';}
-    const feed=await readJSON('feed.json'+(sampleMode?'?sample=1':''));
+    const originalIssue=!sampleMode&&new URLSearchParams(location.search).get('issue')==='2026-12-30';
+    const feed=await readJSON('feed.json'+(sampleMode?'?sample=1':originalIssue?'?issue=2026-12-30':''));
+    if(originalIssue){$('sample-toggle').href='/paperdetour';$('sample-toggle').textContent='返回每日一读';}
     if(!Array.isArray(feed.cards)||!feed.cards.length||typeof feed.demo!=='boolean')throw Error();
     owner=feed.owner===true;
-    ownerAI=owner&&feed.ai===true;
+    ownerAI=owner&&feed.ai===true&&!originalIssue;
     $('owner').hidden=owner;
     $('auth-status').hidden=!owner;
     $('auth-status').textContent=ownerAI?'站主已登录 · 私人导读可用':'站主已登录';
@@ -429,7 +587,7 @@ async function start() {
       }else{
         $('privacy').textContent='未能读取私人记录。新反馈只在当前页面暂存，请导出备份。';
       }
-      if(notes.status==='fulfilled')for(const row of notes.value.items||[])summaries.set(row.id,row.summary);
+      if(notes.status==='fulfilled')for(const row of notes.value.items||[]){summaries.set(row.id,row.summary);if(row.reading)readingHistory.set(row.id,row.reading);}
     }
     const ids=new Set();
     const valid=feed.cards.filter(c=>c&&str(c.id)&&!ids.has(c.id)&&ids.add(c.id)&&['focus','learn','wander'].includes(c.lane));

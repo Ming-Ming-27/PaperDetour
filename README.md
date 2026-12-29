@@ -3,7 +3,7 @@
 **Discover a useful method before you know what to search for.**  
 先从问题出发，寻找别的领域里遇到过同一种困难的研究。等候选论文摆在一起，再让阅读偏好影响顺序。
 
-[每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
+[每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [方法来源与改动](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
 
 ## 技术路线图 · Method
 
@@ -12,6 +12,17 @@
 [放大路线图](docs/architecture.svg) · [技术报告](docs/REPORT.zh.md) · [评测设计与基线](docs/EVALUATION.md)
 
 **我们想验证的假设**　如果先保留不同解释，等找完论文再考虑读者的偏好，能否在相同的阅读时间里，多发现一种以前不知道、又值得试试的方法？读者过去爱看什么，和一篇论文的证据能支持什么结论，需要分开判断。
+
+## 我们借鉴了什么，改了什么？
+
+| 参考工作 | 借鉴的做法 | PaperDetour 的改动 |
+| --- | --- | --- |
+| [Idea-Catalyst](https://arxiv.org/abs/2603.12226) 与 [FirstResearch](https://arxiv.org/abs/2607.05682) | 从研究困难拆出问题和可检验的解释 | 只给拆题阶段观察和硬约束。问题表由人核对，已有解法也继续找替代路线。 |
+| [Same Problem, Different Field](https://arxiv.org/abs/2609.07595) 与 [BM25](https://doi.org/10.1561/1500000019) | 关注不同领域共用的计算结构，以文本相关性检索 | 原领域、共同问题和方法机制分路检索。保留直接检索作为对照，每篇可追溯到具体命中路径。 |
+| [Omakase](https://arxiv.org/abs/2604.08898) 与 [PaperFlow](https://arxiv.org/abs/2606.07454) | 减少已知信息，串起每日阅读与反馈 | 先固定候选，再有限度地调整顺序。分开记录兴趣、预期学习与实际收获，保留探索方向。 |
+| [SOLVENT](https://doi.org/10.1145/3274300) 与 [PaperWeaver](https://doi.org/10.1145/3613904.3642196) | 结构化读论文，把新文章与已有知识联系起来 | 把方法和结果与证据边界、复现资源分开。可写一句再读线索并主动回查。自动关联旧论文仍待实现。 |
+
+[逐项出处、上游仓库与许可、实际依赖、已测范围和待比较工具](docs/PRIOR_ART.md)　上表描述设计与实现差异。当前代码独立实现 BM25 并兼容三类外部输出文件。我们没有运行所有上游系统的完整流程，也没有证明延后偏好能提高科研收益。
 
 ## Why a detour?
 

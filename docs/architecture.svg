@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1152" width="960" height="1152" role="img" aria-labelledby="title desc" lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1328" width="960" height="1328" role="img" aria-labelledby="title desc" lang="zh-CN">
 <title id="title">PaperDetour 技术路线图</title>
 <desc id="desc">从观察和约束形成问题表。用领域、问题和机制三组词检索，去重并用 BM25 预选。候选固定后，阅读反馈只影响选读顺序。导读核对论文证据。评估陌生方法有没有帮助判断下一步。</desc>
 <defs>
  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#647b89"/></marker>
  <marker id="loop" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#ad6928"/></marker>
 </defs>
-<rect width="960" height="1152" rx="18" fill="#f7f9fb"/>
+<rect width="960" height="1328" rx="18" fill="#f7f9fb"/>
 <g fill="#183045" font-family="system-ui,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21">
 <text x="44" y="54" font-size="31" font-weight="700">从科研问题到阅读反馈</text>
 <text x="916" y="52" text-anchor="end" font-size="20" fill="#43617b" font-weight="600">PaperDetour</text>
-<text x="44" y="96" fill="#486172">哪些论文能进入候选，哪些论文值得先读，分两步判断。</text>
+<text x="44" y="96" fill="#486172">方括号标出方法来源。每一步下方说明 PaperDetour 做了哪些调整。</text>
 <g fill="#e6effa" stroke="#bccfe8" stroke-width="1.5">
  <rect x="44" y="128" width="872" height="106" rx="16"/>
  <rect x="44" y="276" width="278" height="104" rx="14"/>
@@ -25,35 +25,42 @@
  <path d="M480 380V418" marker-end="url(#arrow)"/>
 </g>
 <g text-anchor="middle">
-<text x="480" y="172" font-size="25" font-weight="700" fill="#234e7a">01　明确遇到的困难</text>
-<text x="480" y="210">写下观察和约束，参考综述，人工核对问题表</text>
+<text x="480" y="172" font-size="25" font-weight="700" fill="#234e7a">01　从观察和约束拆题　[1, 7]</text>
+<text x="480" y="210">列出多种解释，参考综述核对问题表。有解法时，继续找替代路线。</text>
 <g fill="#234e7a" font-size="23" font-weight="700">
 <text x="183" y="318">原领域</text><text x="480" y="318">共同问题</text><text x="777" y="318">方法机制</text>
 </g>
 <text x="183" y="355">同行怎样描述它？</text><text x="480" y="355">换个领域，难在哪里？</text><text x="777" y="355">哪些做法可能迁移？</text>
-<text x="480" y="465" font-size="25" font-weight="700" fill="#234e7a">02　多源检索与预选</text>
-<text x="480" y="508">合并去重，按三组词做 BM25 排序，保留不同问题的候选</text>
+<text x="480" y="465" font-size="25" font-weight="700" fill="#234e7a">02　多源检索与预选　[2, 8]</text>
+<text x="480" y="508">分别用 BM25 排序，合并去重后保留命中路径，兼顾不同问题</text>
 <path d="M44 586H196 M224 586H257 M703 586H736 M764 586H916" stroke="#718897" stroke-width="2" stroke-dasharray="7 6"/>
 <text x="480" y="593" fill="#305773" font-weight="700">候选已固定　·　此前不读取个人偏好</text>
 <rect x="44" y="634" width="428" height="156" rx="16" fill="#dff2eb" stroke="#afd9cd"/>
 <rect x="489" y="634" width="427" height="156" rx="16" fill="#eeeafb" stroke="#cfc2ec"/>
 <path d="M210 538V630" stroke="#647b89" stroke-width="2.4" marker-end="url(#arrow)"/>
 <path d="M750 538V630" fill="none" stroke="#647b89" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="258" y="681" font-size="24" font-weight="700" fill="#125f52">03　按反馈调整阅读顺序</text>
+<text x="258" y="681" font-size="24" font-weight="700" fill="#125f52">03　个性化排序　[3, 4]</text>
 <text x="258" y="724">主业精读、同行学习、轻松杂谈</text>
-<text x="258" y="761">为不同方向留位，减少重复</text>
-<text x="703" y="681" font-size="24" font-weight="700" fill="#5c4585">04　根据论文生成导读</text>
-<text x="703" y="724">提取目的、方法、结果与边界</text>
-<text x="703" y="761">核对摘要原句，分清证据和猜想</text>
+<text x="258" y="761">限制偏好权重，降低重复优先级</text>
+<text x="703" y="681" font-size="24" font-weight="700" fill="#5c4585">04　从论文提取证据　[5]</text>
+<text x="703" y="724">区分背景、目的、方法和结果</text>
+<text x="703" y="761">单列适用边界，回到原文核对</text>
 <path d="M258 790V810H703V790" stroke="#647b89" fill="none" stroke-width="2.4"/>
 <path d="M480 810V834" stroke="#647b89" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
 <rect x="44" y="838" width="872" height="120" rx="16" fill="#fff0d9" stroke="#e9c999"/>
-<text x="480" y="882" font-size="25" font-weight="700" fill="#865015">05　记录阅读反馈</text>
-<text x="480" y="925">分开记录兴趣、预期学习价值和实际收获，供下次排序使用</text>
+<text x="480" y="882" font-size="25" font-weight="700" fill="#865015">05　记录收获与再读线索　[3, 6]</text>
+<text x="480" y="925">兴趣、预期学习、实际收获分别反馈。笔记留作回查，不参与打分。</text>
 <path d="M44 901H21V707H40" fill="none" stroke="#ad6928" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#loop)"/>
 </g>
 <rect x="44" y="989" width="872" height="134" rx="16" fill="#1c3449"/>
 <text x="72" y="1031" fill="#ffffff" font-weight="700" font-size="24">验证计划　·　延后使用偏好有帮助吗？</text>
 <text x="72" y="1068" fill="#edf5fb">固定检索和阅读预算，比较提前和延后引入偏好的结果。</text>
 <text x="72" y="1100" fill="#edf5fb">看能否多发现有用的陌生方法，有没有漏掉主业论文，读后是否改变判断。</text>
-</g></svg>
+<g font-size="18" fill="#34506c">
+<text x="46" y="1166" font-weight="700" font-size="21">方法来源</text>
+<text x="159" y="1166">[8] 为算法实现，其余为设计参考。部分支持文件导入。</text>
+<text x="46" y="1201">[1] Idea-Catalyst　·　跨领域拆题</text><text x="479" y="1201">[2] Same Problem, Different Field　·　计算结构</text>
+<text x="46" y="1233">[3] PaperFlow　·　每日推荐与反馈</text><text x="479" y="1233">[4] Omakase　·　项目需求与减少重复</text>
+<text x="46" y="1265">[5] SOLVENT　·　四维阅读</text><text x="479" y="1265">[6] PaperWeaver　·　新旧论文的联系</text>
+<text x="46" y="1297">[7] FirstResearch　·　假设与反例</text><text x="479" y="1297">[8] BM25　·　检索相关性</text>
+</g></g></svg>
