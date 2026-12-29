@@ -1,0 +1,58 @@
+name: PaperDetour public reading
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reading.yml'
+      - 'paperdetour/**'
+      - 'examples/questions.json'
+      - 'tests/**'
+
+concurrency:
+  group: paperdetour-public-feed
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -q
+      - run: python3 -B -m paperdetour demo
+  digest:
+    needs: check
+    if: github.repository == 'Ming-Ming-27/PaperDetour' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build public metadata, preserve last issue on failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=""
+          if git ls-remote --exit-code --heads origin daily >/dev/null; then
+            git fetch --depth=1 origin refs/heads/daily
+            parent=$(git rev-parse FETCH_HEAD)
+            git show "$parent:feed.json" > feed.json
+          fi
+          python3 -B -m paperdetour.webfeed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w feed.json)
+          tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
+          if [[ -n "$parent" ]]; then
+            commit=$(git commit-tree "$tree" -p "$parent" -m 'Refresh public reading list')
+          else
+            commit=$(git commit-tree "$tree" -m 'Start public reading list')
+          fi
+          git push origin "$commit:refs/heads/daily"
