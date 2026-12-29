@@ -9,6 +9,7 @@ import datetime as dt
 import hashlib
 import html
 import http.client
+import urllib.request
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -33,11 +34,24 @@ def _download(source, params):
     conn = http.client.HTTPSConnection(host, timeout=_TIMEOUT)
     try:
         # No redirect following, caller-supplied headers, cookies or credentials.
-        conn.request("GET", path + "?" + urlencode(params), headers={
-            "User-Agent": "PaperDetour/0.1 (public metadata lookup)",
-            "Accept": "application/atom+xml" if source == "arxiv" else "application/json",
-        })
-        response = conn.getresponse()
+        headers = {"User-Agent": "PaperDetour/0.2 (public metadata lookup)",
+                   "Accept": "application/atom+xml" if source == "arxiv" else "application/json"}
+        target = path + "?" + urlencode(params)
+        try:
+            conn.request("GET", target, headers=headers)
+            response = conn.getresponse()
+        except PermissionError:
+            # Some managed networks allow the OS proxy only. Keep the same
+            # endpoint, TLS validation, timeout and redirect policy.
+            class NoRedirect(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, *args):
+                    return None
+            req = urllib.request.Request("https://" + host + target, headers=headers)
+            with urllib.request.build_opener(NoRedirect).open(req, timeout=_TIMEOUT) as via_proxy:
+                data = via_proxy.read(_MAX_BYTES + 1)
+                if via_proxy.status != 200 or not data or len(data) > _MAX_BYTES:
+                    raise SourceError(f"{source} response rejected")
+                return data.decode("utf-8-sig")
         if response.status != 200:
             raise SourceError(f"{source} returned HTTP {response.status}")
         data = response.read(_MAX_BYTES + 1)

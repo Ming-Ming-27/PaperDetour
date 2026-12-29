@@ -12,7 +12,7 @@ FEED = Path("feed.json")
 TRANSLATIONS = Path("translations.json")
 MIN_PARTIAL = 10
 CARD_FIELDS = ("id", "title", "url", "year", "venue", "lane", "question", "origin",
-               "zhTitle", "lead", "cue", "basis")
+               "zhTitle", "lead", "cue", "basis", "matches")
 PROMPTS = [
     ("registration|correspondence", "对齐误差测在整体轮廓上，还是测在真正需要对应的局部位置？"),
     ("visual question|VQA|visual reasoning", "改变图中证据但保留问题措辞，模型的答案会跟着改变吗？"),
@@ -47,6 +47,16 @@ def valid_title(name):
 def public_only(issue):
     public = {k: issue[k] for k in ("date", "demo", "sources") if k in issue}
     public["cards"] = [{k: c[k] for k in CARD_FIELDS if k in c} for c in issue["cards"]]
+    scope = issue.get("scope")
+    if isinstance(scope, dict) and scope.get("version") == 2:
+        public["scope"] = {
+            "version": 2, "semantic": scope.get("semantic") is True,
+            "methods": [s for s in scope.get("methods", []) if isinstance(s,str)][:12],
+            "counts": {k: v for k,v in scope.get("counts", {}).items()
+                       if k in ("raw","merged","shortlist","selected") and type(v) is int},
+            "topics": [{k:t[k] for k in ("topic","question","kind","source","url","query","lane")
+                        if isinstance(t.get(k),str)} for t in scope.get("topics", []) if isinstance(t,dict)],
+        }
     return public
 
 
@@ -73,7 +83,9 @@ def enrich(issue, translations, edits, previews=None):
         if edit:
             # Reviewed titles can contain scientific notation such as Greek letters.
             if isinstance(edit.get("zhTitle"), str) and re.search(r"[\u4e00-\u9fff]", edit["zhTitle"]):
-                card.update({key: edit[key] for key in ("zhTitle", "lead", "cue", "basis", "lane")})
+                card.update({key: edit[key] for key in ("zhTitle", "lead", "cue", "basis")})
+                if not issue.get("scope"):
+                    card["lane"] = edit["lane"]
                 bilingual.append(card)
             continue
         name = translations.get(card["title"], "")
@@ -97,7 +109,7 @@ def enrich(issue, translations, edits, previews=None):
     if not total or translated < min(total, MIN_PARTIAL):
         raise ValueError("Incomplete Chinese title set. Retaining last publication.")
     # Preserve the editorial order only when replaying the complete launch edition.
-    if translated == total and set(edits) == {c["id"] for c in bilingual}:
+    if not issue.get("scope") and translated == total and set(edits) == {c["id"] for c in bilingual}:
         positions = {pid: i for i, pid in enumerate(edits)}
         bilingual.sort(key=lambda c: positions[c["id"]])
     # Keep the full candidate list locally. Only the returned issue is published.
@@ -109,7 +121,7 @@ def main():
     edits = read(COPY)
     if sys.argv[1:] == ["prepare"]:
         # Keep the inaugural set stable for the entire first local day.
-        if issue["date"] == "2026-12-30" and Path("previous.json").exists():
+        if not issue.get("scope") and issue["date"] == "2026-12-30" and Path("previous.json").exists():
             prior = read(Path("previous.json"))
             if prior["date"] == issue["date"] and set(edits) == {c["id"] for c in prior["cards"]}:
                 issue = prior

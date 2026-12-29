@@ -501,10 +501,12 @@ function tools(card, url) {
 
 function inclusion(card){
   const note=str(edition(card).inclusionNote);
+  const matches=Array.isArray(card.matches)?[...new Set(card.matches.map(str).filter(Boolean))]:[];
   const hints=fold('为什么入选？');
   hints.className='inclusion';
-  hints.hidden=![note,card.origin,card.question,card.bridge,card.boundary].some(str);
+  hints.hidden=!matches.length&&![note,card.origin,card.question,card.bridge,card.boundary].some(str);
   if(note)hints.append(make('p',note));
+  matches.forEach((reason,i)=>paragraph(hints,'命中原因 '+(i+1),reason));
   paragraph(hints,'命中路径',card.origin);
   paragraph(hints,'检索问题',card.question);
   paragraph(hints,'迁移猜想 · 待验证',card.bridge);
@@ -623,6 +625,57 @@ $('library').addEventListener('click',()=>{
   draw();
 });
 $('search').addEventListener('input',draw);
+function issueScope(feed){
+  const panel=fold('本期检索范围');
+  panel.id='issue-scope';
+  const scope=feed.scope;
+  if(scope?.version!==2){
+    if(!scope&&feed.date==='2026-12-30'){
+      const path='https://github.com/Ming-Ming-27/PaperDetour/blob/f4fde35fb031fff51255c784d6cc05f8684e6a56/examples/questions.json';
+      panel.append(make('p','首期使用 5 个示例问题'),link(publicLink(path),'查看首期问题与检索词 ↗'));
+    }else panel.append(make('p','本期未提供检索范围记录。'));
+    return panel;
+  }
+  // A long list of queries should remain reachable inside the sticky sidebar.
+  const body=make('div');
+  body.style.maxHeight='min(38vh, 26rem)';
+  body.style.overflowY='auto';
+  body.tabIndex=0;
+  body.setAttribute('role','region');
+  body.setAttribute('aria-label','本期检索词与来源');
+  const counts=[];
+  for(const [key,label] of [['raw','检索'],['merged','合并后'],['shortlist','预选'],['selected','入选']]){
+    const n=scope.counts?.[key];
+    if(Number.isSafeInteger(n)&&n>=0)counts.push(label+' '+n);
+  }
+  if(counts.length)body.append(make('p',counts.join(' → ')));
+  if(typeof scope.semantic==='boolean')body.append(make('p',scope.semantic?'E5 参与语义排序':'本期未使用 E5 语义排序'));
+  if(Array.isArray(scope.methods)){
+    const methods=scope.methods.map(str).filter(Boolean);
+    if(methods.length){
+      const list=make('ul');
+      list.append(...methods.map(method=>make('li',method)));
+      body.append(list);
+    }
+  }
+  for(const row of Array.isArray(scope.topics)?scope.topics:[]){
+    if(!row||typeof row!=='object')continue;
+    const title=str(row.topic)||str(row.question)||str(row.query);
+    if(!title)continue;
+    const topic=fold(title);
+    const lane=str(row.lane);
+    const tags=[Object.hasOwn(labels,lane)?labels[lane]:'',str(row.kind)].filter(Boolean);
+    if(tags.length)topic.append(make('p',tags.join(' · ')));
+    if(str(row.question)!==title)paragraph(topic,'问题　',row.question);
+    if(str(row.query)!==title)paragraph(topic,'检索词　',row.query);
+    const url=publicLink(str(row.url));
+    if(url)topic.append(link(url,(str(row.source)||'查看来源')+' ↗'));
+    else if(str(row.source))topic.append(make('p',row.source));
+    body.append(topic);
+  }
+  panel.append(body);
+  return panel;
+}
 async function start() {
   $('failure').hidden=true;
   $('edition').textContent='正在读取论文列表…';
@@ -656,6 +709,8 @@ async function start() {
     const sources=Array.isArray(feed.sources)?feed.sources.filter(str):[];
     $('sources').hidden=!sources.length;
     $('sources').querySelector('ul').replaceChildren(...sources.map(s=>make('li',s)));
+    $('issue-scope')?.remove();
+    if(!feed.demo)$('sources').after(issueScope(feed));
     draw();
     $('reader').hidden=false;
   }catch{$('edition').textContent='暂未载入';$('failure').hidden=false;}

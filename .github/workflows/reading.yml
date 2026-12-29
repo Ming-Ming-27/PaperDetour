@@ -9,6 +9,7 @@ on:
       - '.github/workflows/reading.yml'
       - 'paperdetour/**'
       - 'examples/questions.json'
+      - 'examples/topics.json'
       - 'tests/**'
       - 'examples/edition.zh.json'
       - 'scripts/translate_titles.mjs'
@@ -32,11 +33,18 @@ jobs:
     needs: check
     if: github.repository == 'Ming-Ming-27/PaperDetour' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 24
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install optional CPU semantic search
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reader"
+          "$RUNNER_TEMP/reader/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: onnxruntime==1.22.1 tokenizers==0.21.4
+          echo "$RUNNER_TEMP/reader/bin" >> "$GITHUB_PATH"
       - name: Build public metadata, preserve last issue on failure
         shell: bash
         run: |
@@ -48,7 +56,7 @@ jobs:
             git show "$parent:feed.json" > feed.json
             cp feed.json previous.json
           fi
-          python3 -B -m paperdetour.webfeed
+          python3 -B -m paperdetour.webfeed --fetch-encoder
           python3 -B -m paperdetour.edition prepare
           echo "base=$parent" >> "$GITHUB_OUTPUT"
         id: collect
