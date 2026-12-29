@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PaperDetour · 每日一读</title>
+  <link rel="stylesheet" href="/paperdetour/style.css">
+  <script src="/paperdetour/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" class="home">Miles’ Desk</a>
+      <nav aria-label="项目导航">
+        <a id="sample-toggle" href="/paperdetour?sample=1">导读示例</a>
+        <a href="/paperdetour/report">技术报告</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/Ming-Ming-27/PaperDetour">GitHub</a>
+      </nav>
+    </header>
+    <section class="mast" aria-labelledby="title">
+      <div>
+        <div class="eyebrow">每日一读　/　RESEARCH NOTES</div>
+        <h1 id="title">Paper<span>Detour</span></h1>
+      </div>
+      <div class="issue">
+        <div id="edition" aria-live="polite">正在读取论文列表…</div>
+        <p>先读作者的问题，再想自己的。挑一篇精读就好。</p>
+      </div>
+    </section>
+    <noscript>请启用 JavaScript 以读取论文列表和保存本地笔记。</noscript>
+    <div id="failure" role="alert" hidden>论文列表暂时无法读取。 <button id="retry" type="button">重新加载</button></div>
+    <div id="reader" hidden>
+      <div class="toolbar">
+        <nav id="filters" aria-label="阅读方向"></nav>
+        <div class="options">
+          <label><input type="checkbox" id="unread"> 隐藏已读</label>
+          <label>最多显示
+            <select id="limit">
+              <option value="3">3 篇</option><option value="6">6 篇</option>
+              <option value="10" selected>10 篇</option><option value="20">20 篇</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="layout">
+        <aside aria-label="本期阅读记录">
+          <h2>本期书签</h2>
+          <div class="row"><span id="progress"></span><button type="button" id="export" disabled>导出反馈</button></div>
+          <p class="helper">笔记和已读标记仅存于本机浏览器。导出 JSON 会包含本期已记录的笔记和反馈。</p>
+          <p id="warning" role="alert" hidden>浏览器无法保存，请在关闭页面前导出反馈。</p>
+          <p id="notice" role="status"></p>
+          <div id="sources" hidden><h2>来源</h2><ul></ul></div>
+        </aside>
+        <section aria-label="阅读卡片">
+          <div id="result" aria-live="polite"></div>
+          <div id="papers"></div>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <span>PaperDetour　/　<a href="#title">回到页首</a></span>
+      <span id="auth-status" hidden></span>
+      <a href="/paperdetour/owner" id="owner" hidden>站主入口</a>
+    </footer>
+  </main>
+</body>
+</html>

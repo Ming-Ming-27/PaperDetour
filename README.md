@@ -1,11 +1,17 @@
 # PaperDetour
 
 **Discover a useful method before you know what to search for.**  
-从研究中遇到的困难出发，找到相邻领域可能借得上力的论文。先读原作者做了什么，再决定要不要看 AI 的联想。
+先从问题出发，寻找别的领域里遇到过同一种困难的研究。等候选论文摆在一起，再让阅读偏好影响顺序。
 
-[中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
+[每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
 
-Suppose a tracked object is present in observations one and three, but absent in two. Did it disappear? Did detection fail? Did matching fail? A search for longitudinal imaging surfaces follow-up studies. A search about imperfect observation also surfaces a paper on how ecologists estimate local extinction. **The two settings share a question. Their measurement assumptions differ.**
+A clinic fills all 100 appointments on Monday and Tuesday. Demand looks identical until you notice that Monday filled in five minutes and Tuesday took all day. A paper on [retail stockouts](https://doi.org/10.1016/j.ijpe.2013.04.039) suggests checking when capacity ran out. How many people tried to book after that? A history of reading forecasting papers could have steered the search toward another forecasting model before anyone asked that question.
+
+**Our hypothesis** is that delaying preferences until after retrieval may leave more room for useful, unfamiliar approaches. The clinic analogy is illustrative. The effect on research decisions remains untested.
+
+[Read online](https://mingzeze.com/paperdetour) · [Web report](https://mingzeze.com/paperdetour/report) · [Daily metadata](https://github.com/Ming-Ming-27/PaperDetour/blob/daily/feed.json)
+
+The hosted reader uses a shared public question bank. It saves personal notes and feedback in the current browser. No paid service is required to browse. The repository includes the browser client in `web/` and the public feed builder. The private site backend and its owner credentials are excluded.
 
 ## Try it in under a minute
 
