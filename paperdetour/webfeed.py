@@ -4,6 +4,7 @@ Do not use a personal pool, profile, history, or API key here. Only public
 bibliographic links and the maintained example questions may leave the job.
 """
 import json
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -13,9 +14,32 @@ from . import core
 from .__main__ import EXAMPLES, collect, read
 
 PROVIDERS = ("europepmc", "crossref", "arxiv")
+PREVIEWS = Path(".detour/preview-inputs.json")
 
 
-def build(today, previous=None):
+def preview_sentence(abstract):
+    """Choose one intact question, method or background sentence, never a result snippet."""
+    if not isinstance(abstract, str):
+        return ""
+    text = " ".join(abstract.split())
+    for sentence in re.split(r"(?<=[.?!])\s+(?=[A-Z])", text):
+        sentence = re.sub(r"^(?:Background|Methods?|Objective|Purpose|Introduction):\s*", "", sentence, flags=re.I)
+        if not 4 <= len(sentence.split()) <= 22 or len(sentence) > 200:
+            continue
+        if not re.fullmatch(r"[A-Z][^<>@.!?;:\[\]{}]*[.?]", sentence):
+            continue
+        if re.search(r"\b(?:Dr|Mr|Ms|Fig|Prof|al|vs|etc|i\.e|e\.g)\.$", sentence, re.I):
+            continue
+        if re.search(r"\b(?:results?|conclusions?|outperform\w*|achiev\w*|significantly|demonstrate\w*)\b", sentence, re.I):
+            continue
+        if (re.match(r"^(How|What|Why|When|Can|Does|Do|Which|Is|Are|Could)\b.*\?$", sentence)
+                or re.search(r"\b(?:we|this (?:paper|study|work)) (?:propos|present|introduc|develop|investigat|explor|examin|evaluat|compar|us|describ)\w*\b", sentence, re.I)
+                or re.search(r"\b(?:is|are|remains?|requires?|aims? to)\b", sentence, re.I)):
+            return sentence
+    return ""
+
+
+def build(today, previous=None, *, preview_sources=None):
     bank = core.questions(read(EXAMPLES / "questions.json"))
     args = SimpleNamespace(sources=PROVIDERS, until=today.isoformat(), since=None, only=[],
                            direct=False, per_query=6)
@@ -52,6 +76,10 @@ def build(today, previous=None):
         item["origin"] = source + " · " + route + "词命中 · 题录，未核实迁移价值"
         item["cue"] = "只看题名，你会去原文里核对哪个假设？"
         out.append(item)
+        if preview_sources is not None:
+            sentence = preview_sentence(p.get("abstract"))
+            if sentence:
+                preview_sources[p["id"]] = sentence
     return dict(date=today.isoformat(), cards=out, sources=names, demo=False)
 
 
@@ -59,7 +87,11 @@ def main():
     today = datetime.now(timezone(timedelta(hours=8))).date()
     path = Path("feed.json")
     prior = read(path) if path.is_file() else None
-    feed = build(today, prior)
+    previews = {}
+    feed = build(today, prior, preview_sources=previews)
+    # Only the local translator reads this file. Never put source excerpts in feed.json.
+    PREVIEWS.parent.mkdir(parents=True, exist_ok=True)
+    PREVIEWS.write_text(json.dumps({"date": feed["date"], "sentences": previews}), "utf-8")
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print("Public cards:", len(feed["cards"]))
 
