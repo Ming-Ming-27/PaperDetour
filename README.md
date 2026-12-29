@@ -5,6 +5,12 @@
 
 [每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [方法来源与改动](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
 
+## 每日检索 · Daily retrieval
+
+[当前 11 个主题、英文词与依据](examples/topics.json) · [完整检索说明](docs/DAILY.zh.md) · [运行日志](https://github.com/Ming-Ming-27/PaperDetour/actions/workflows/reading.yml)
+
+公开每日版并行收集主题检索、重点来源、相似论文和施引论文。综合 BM25 与 E5 排序，浏览器在选读时才加入个人反馈。下方五问题示例用于复现实验。
+
 ## 技术路线图 · Method
 
 ![从观察和约束出发，按领域、共同问题和方法机制三路检索。固定候选之后，反馈只调整阅读顺序，导读回到原文找依据。](docs/architecture.svg)

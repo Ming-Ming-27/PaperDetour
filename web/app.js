@@ -143,9 +143,43 @@ window.addEventListener('pageshow',e=>{if(owner&&e.persisted)location.reload();}
 
 // Reorder only after the pool is fixed. Weight learning more than clicks.
 // A preference can move a paper at most a few positions. Protect one per lane.
+// Reader-supplied positives only. Match public titles on the device after
+// the common pool is fixed. No note, identity, private draft or remote model.
+function nearbyReadings(cards, history) {
+  const samples=[...history.values()].filter(r=>str(r.title) &&
+    (r.learned===true||r.expected===true||r.interest===true)).slice(0,120);
+  const out=new Map();
+  if(!samples.length)return out;
+  const stop=new Set('with from into that their using based towards study method analysis learning model models deep data image images approach framework'.split(' '));
+  const words=t=>new Set((str(t).toLowerCase().match(/[a-z0-9]+/g)||[])
+    .filter(x=>x.length>2&&!stop.has(x)&&!/^\d+$/.test(x)));
+  const docs=cards.concat(samples).map(r=>words(r.title));
+  const df=new Map();
+  for(const d of docs)for(const w of d)df.set(w,1+(df.get(w)||0));
+  const weight=w=>(1+Math.log((1+docs.length)/(1+df.get(w))))**2;
+  const norm=docs.map(d=>Math.sqrt([...d].reduce((s,w)=>s+weight(w),0))||1);
+  cards.forEach((c,i)=>{
+    let best=0;
+    samples.forEach((s,j)=>{
+      if(c.id===s.id||c.title===s.title)return;
+      const k=cards.length+j;
+      const common=[...docs[i]].filter(w=>docs[k].has(w));
+      if(common.length<2)return;
+      const sim=common.reduce((n,w)=>n+weight(w),0)/norm[i]/norm[k];
+      const gain=sim*(s.learned===true?1.8:s.expected===true?1.1:.6);
+      if(gain>best){
+        best=gain;
+        out.set(c.id,{gain,reason:'与一篇'+(s.learned===true?'读后有收获':s.expected===true?'预计能学到东西':'标为感兴趣')+
+          '的论文题名相近。共同词有 '+common.slice(0,5).join('、')+'。只影响本页顺序。'});
+      }
+    });
+  });
+  return out;
+}
 function arrange(cards, history) {
   const pool=cards.slice();
   if(!history.size)return pool;
+  const neighbors=nearbyReadings(cards,history);
   const offsets=new Map();
   for(const r of history.values()){
     if(!r.question)continue;
@@ -153,8 +187,8 @@ function arrange(cards, history) {
     const change=.25*signed(r.interest)+.5*signed(r.expected)+signed(r.learned);
     offsets.set(r.question,(offsets.get(r.question)||0)+change);
   }
-  const score=(p,i)=>i+ (history.get(p.id)?.read?pool.length:0)-Math.max(-2,Math.min(2,offsets.get(p.question)||0));
-  const sorted=pool.map((p,i)=>({p,s:score(p,i)})).sort((a,b)=>a.s-b.s).map(x=>x.p);
+  const score=(p,i)=>i+ (history.get(p.id)?.read?pool.length:0)-Math.max(-2,Math.min(2,(offsets.get(p.question)||0)+(neighbors.get(p.id)?.gain||0)));
+  const sorted=pool.map((p,i)=>({p,s:score(p,i)})).sort((a,b)=>a.s-b.s).map(({p})=>neighbors.has(p.id)?{...p,similarityReason:neighbors.get(p.id).reason}:p);
   const featured=['focus','learn','wander'].map(lane=>sorted.find(p=>p.lane===lane && !history.get(p.id)?.read)).filter(Boolean);
   return featured.concat(sorted.filter(p=>!featured.includes(p)));
 }
@@ -504,8 +538,9 @@ function inclusion(card){
   const matches=Array.isArray(card.matches)?[...new Set(card.matches.map(str).filter(Boolean))]:[];
   const hints=fold('为什么入选？');
   hints.className='inclusion';
-  hints.hidden=!matches.length&&![note,card.origin,card.question,card.bridge,card.boundary].some(str);
+  hints.hidden=!matches.length&&![note,card.similarityReason,card.origin,card.question,card.bridge,card.boundary].some(str);
   if(note)hints.append(make('p',note));
+  paragraph(hints,'个人样本',card.similarityReason);
   matches.forEach((reason,i)=>paragraph(hints,'命中原因 '+(i+1),reason));
   paragraph(hints,'命中路径',card.origin);
   paragraph(hints,'检索问题',card.question);
@@ -705,7 +740,7 @@ async function start() {
     }
     const ids=new Set();
     const valid=feed.cards.filter(c=>c&&str(c.id)&&!ids.has(c.id)&&ids.add(c.id)&&['focus','learn','wander'].includes(c.lane));
-    currentCards=owner&&!feed.demo?arrange(valid,feedback):valid;
+    currentCards=owner&&!feed.demo&&!originalIssue?arrange(valid,feedback):valid;
     const sources=Array.isArray(feed.sources)?feed.sources.filter(str):[];
     $('sources').hidden=!sources.length;
     $('sources').querySelector('ul').replaceChildren(...sources.map(s=>make('li',s)));
