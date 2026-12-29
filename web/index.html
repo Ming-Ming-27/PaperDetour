@@ -25,7 +25,7 @@
       </div>
       <div class="issue">
         <div id="edition" aria-live="polite">正在读取论文列表…</div>
-        <p>先读作者的问题，再想自己的。挑一篇精读就好。</p>
+        <p>先看论文做了什么，今天挑一篇细读就好。</p>
       </div>
     </section>
     <noscript>请启用 JavaScript 以读取论文列表和保存本地笔记。</noscript>
@@ -45,9 +45,14 @@
       </div>
       <div class="layout">
         <aside aria-label="本期阅读记录">
-          <h2>本期书签</h2>
+          <h2>阅读手记</h2>
+          <button type="button" id="library" aria-pressed="false">我的记录</button>
+          <input type="search" id="search" placeholder="搜索题名或笔记" aria-label="搜索题名或笔记">
           <div class="row"><span id="progress"></span><button type="button" id="export" disabled>导出反馈</button></div>
-          <p class="helper">笔记和已读标记仅存于本机浏览器。导出 JSON 会包含本期已记录的笔记和反馈。</p>
+          <p id="privacy" class="helper">访客笔记只保存在当前浏览器。站主可登录同步私人反馈。</p>
+          <button type="button" id="batch" hidden>生成本期导读</button>
+          <p class="helper" id="batch-info" role="status"></p>
+          <p class="helper" id="quota"></p>
           <p id="warning" role="alert" hidden>浏览器无法保存，请在关闭页面前导出反馈。</p>
           <p id="notice" role="status"></p>
           <div id="sources" hidden><h2>来源</h2><ul></ul></div>
@@ -61,7 +66,7 @@
     <footer>
       <span>PaperDetour　/　<a href="#title">回到页首</a></span>
       <span id="auth-status" hidden></span>
-      <a href="/paperdetour/owner" id="owner" hidden>站主入口</a>
+      <a target="_top" href="/paperdetour/owner" id="owner" hidden>站主入口</a>
     </footer>
   </main>
 </body>

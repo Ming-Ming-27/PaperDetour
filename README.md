@@ -5,6 +5,23 @@
 
 [每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
 
+## 技术路线图 · System architecture
+
+![PaperDetour 从共享问题表、云端检索、翻译、网站同步到私人导读、反馈和效果验证](docs/architecture.svg)
+
+[查看完整路线图](docs/architecture.svg) · [按步骤读技术报告](docs/REPORT.zh.md) · [复现实验与基线](docs/EVALUATION.md)
+
+| 每日任务 | 在哪里运行 | 做什么 |
+| --- | --- | --- |
+| 发现和预选 | GitHub Actions | 定时查询三个来源，去重后按三组词做 BM25 排序。个人阅读记录不参与检索。 |
+| 公开制卡 | GitHub 托管运行器 | OPUS-MT 翻译题名和可用的摘要短句。每日最多 20 张，缺证据时只给检索线索。 |
+| 每日选读 | [个人网站](https://mingzeze.com/paperdetour) | 默认 10 张，三个阅读方向。关掉个人电脑不影响云端任务。 |
+| 私人导读 | 网站服务端 | 只接受已核验的站主请求。用 GPT-6.2 Sol 单篇或按当前列表处理最多 10 张卡，核对摘要证据，跨日复用。 |
+| 读后反馈 | 站点私人数据库 | 站主可以跨设备检索、修订和导出记录。评分只在选文之后影响排序。 |
+| 实验与维护 | 独立的 Python 工具 | 复现基线、比较消融、更新科研问题表。对话是可选的讨论工具。 |
+
+## Why a detour?
+
 Imagine you have just learned that image registration means aligning two photos. Slide one street photo sideways by exactly one window. The windows still line up. The only door on the building has moved. **How did the algorithm decide which windows correspond in the first place?**
 
 ![Two pairs of street photos. Repeated windows line up in both pairs. Only the pair on the right also aligns the door.](docs/windows.svg)
@@ -15,7 +32,11 @@ A [classic survey](https://www.sciencedirect.com/science/article/abs/pii/S026288
 
 [Read online](https://mingzeze.com/paperdetour) · [Web report](https://mingzeze.com/paperdetour/report) · [Daily metadata](https://github.com/Ming-Ming-27/PaperDetour/blob/daily/feed.json)
 
-The hosted reader uses a shared public question bank. It saves personal notes and feedback in the current browser. No paid service is required to browse. The repository includes the browser client in `web/` and the public feed builder. The private site backend and its owner credentials are excluded.
+## Daily workflow
+
+![Three BM25 routes run before any personal ranking. Read privately and keep feedback out of public search.](docs/workflow.svg)
+
+The hosted reader uses a shared public question bank. A GitHub-hosted runner translates titles with [OPUS-MT](https://huggingface.co/Xenova/opus-mt-en-zh). The first edition includes manually prepared notes. No paid service is required to browse. Visitors keep notes in their browser. The signed-in site owner can sync private feedback across devices and choose a saved guide. Owner feedback can reorder a fixed issue on the next visit. It does not change public searches or enter model prompts. The repository includes the browser client in `web/` and the public feed builder. The private site backend and its owner credentials are excluded.
 
 ## Try it in under a minute
 

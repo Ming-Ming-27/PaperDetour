@@ -113,3 +113,24 @@ select { appearance:none; padding-right:27px; background-image:linear-gradient(4
 
 .report figure { margin:24px 0; background:#f5f5ef; border:1px solid var(--rule);border-radius:12px;overflow:hidden }
 .report figure img { display:block;width:100%;height:auto }
+
+.original {font:italic 16px/1.45 var(--book);color:var(--quiet);overflow-wrap:anywhere}
+article h2 {margin:13px 0 7px;line-height:1.45}
+.basis {display:inline-block;color:var(--accent);font-size:14px;font-weight:650;margin:4px 0}
+.lead {line-height:1.85}
+#library,#search {width:100%;margin-bottom:12px}
+#search {background:#fffefa;border:1px solid #becac1;padding:8px 11px;border-radius:6px;font-size:16px}
+#quota:not(:empty){margin-top:10px}
+#notice {color:var(--teal);font-size:14px}
+.helper,#result{font-size:14px}
+@media(max-width:875px) {
+ #library,#search {width:48%;vertical-align:middle}
+ #library {margin-right:2%}
+ #sources,.meta {font-size:13px}
+}
+
+#batch {width:100%; margin:16px 0 6px; background:var(--teal);color:white;border-color:var(--teal)}
+#batch:hover:not(:disabled){background:#11423f}
+#batch-info:not(:empty) {color:var(--ink);font-weight:600}
+.guide summary {font-weight:700}
+@media (min-width:876px){aside{position:sticky;top:16px}}
