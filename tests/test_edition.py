@@ -1,7 +1,7 @@
 import shutil
 import json
+import os
 import tempfile
-from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 import subprocess
@@ -15,7 +15,11 @@ class EditionTest(unittest.TestCase):
         paper = {"id":"x", "title":"Image registration", "question":"怎样对齐图像？",
                  "abstract":"NEVER_PUBLISH", "snippet":sentence}
         issue = {"date":"2027-01-01", "cards":[paper], "local":"NEVER_PUBLISH"}
-        with tempfile.TemporaryDirectory() as folder, chdir(folder), patch("paperdetour.edition.COPY",Path("copy.json")):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(folder.name)
+        with patch("paperdetour.edition.COPY", Path("copy.json")):
             Path("copy.json").write_text("{}")
             Path("feed.json").write_text(json.dumps(issue))
             PREVIEWS.parent.mkdir()
