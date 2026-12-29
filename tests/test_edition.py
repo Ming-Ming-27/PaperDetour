@@ -10,7 +10,7 @@ from paperdetour.edition import ROOT, PREVIEWS, enrich, main, valid_title
 
 
 class EditionTest(unittest.TestCase):
-    def test_preview_is_local_and_missing_translation_uses_original_question(self):
+    def test_preview_is_local_and_search_question_never_replaces_abstract(self):
         sentence = "We present a new image registration method."
         paper = {"id":"x", "title":"Image registration", "question":"怎样对齐图像？",
                  "abstract":"NEVER_PUBLISH", "snippet":sentence}
@@ -37,11 +37,57 @@ class EditionTest(unittest.TestCase):
             public = Path("feed.json").read_text("utf-8")
             self.assertNotIn(sentence, public)
             self.assertIn(translations[sentence], public)
-        for previews in [{}, {"x": sentence}]:
+        for previews, expected in [({}, "暂无可用摘要节选"), ({"x": sentence}, "摘要节选待核对")]:
             result = enrich(issue, {paper["title"]:"图像配准"}, {}, previews)
-            self.assertEqual(result["cards"][0]["basis"], "题录线索")
-            self.assertEqual(result["cards"][0]["lead"], paper["question"])
+            self.assertEqual(result["cards"][0]["basis"], expected)
+            self.assertEqual(result["cards"][0]["lead"], "")
+            self.assertEqual(result["cards"][0]["question"], paper["question"])
             self.assertNotIn("NEVER_PUBLISH",json.dumps(result))
+
+    def test_radiomics_title_and_journal_are_distinct(self):
+        for title in ("Radiomics in Hepatology.", "Radiomics in Hepatology"):
+            card = dict(id="43113166", title=title, venue="Seminars in Liver Disease",
+                        question="哪些影像信息能预测治疗反应或生存结局？")
+            result = enrich(dict(cards=[card], scope={"version": 2}), {title: "肝病放射学"}, {})
+            article = result["cards"][0]
+            self.assertEqual(article["zhTitle"], "影像组学在肝病学中的应用")
+            self.assertEqual(article["title"], title)
+            self.assertEqual(article["venue"], "Seminars in Liver Disease")
+            self.assertEqual(article["lead"], "")
+
+    def test_v2_translation_failure_does_not_reselect_or_publish_abstracts(self):
+        titles = ["Radiomics in Hepatology: Therapeutic Applications", "An imaging study",
+                  "MRI radiomics in cancer", "Radiology in oncology", "CT-based radiomics"]
+        cards = [dict(id=str(i), title=title, abstract="NEVER_PUBLISH", question="检索问题")
+                 for i, title in enumerate(titles)]
+        names = {titles[0]: "肝病放射学的治疗应用", titles[2]: "癌症的 MRI 影像组学",
+                 titles[3]: "肿瘤放射学", titles[4]: "基于 CT 的放射组学"}
+        for translations in (names, {}):
+            result = enrich(dict(cards=cards, scope={"version": 2}), translations, {})
+            self.assertEqual([c["title"] for c in result["cards"]], titles)
+            self.assertNotIn("NEVER_PUBLISH", json.dumps(result))
+            for i, card in enumerate(result["cards"]):
+                if i < 2 or not translations:
+                    self.assertEqual(card["zhTitle"], "")
+                    self.assertEqual(card["basis"], "中文题名待核对 · 暂无可用摘要节选")
+                else:
+                    self.assertEqual(card["zhTitle"], names[card["title"]])
+                self.assertFalse(card["lead"])
+        with self.assertRaises(ValueError):
+            enrich(dict(cards=[], scope={"version": 2}), {}, {})
+
+    def test_bad_preview_and_legacy_question_are_not_leads(self):
+        card = dict(id="x", title="MRI radiomics", question="所选问题", lead="所选问题")
+        sentence = "Radiomics is an imaging method."
+        for lead in ("放射学是一种影像方法。", "所选问题"):
+            issue = dict(cards=[card], scope={"version": 2})
+            translations = {card["title"]: "MRI 影像组学", sentence: lead}
+            result = enrich(issue, translations, {}, {"x": sentence})
+            self.assertEqual(result["cards"][0]["lead"], "")
+            self.assertEqual(result["cards"][0]["basis"], "摘要节选待核对")
+        old = dict(zhTitle="MRI 影像组学", lead=card["question"], basis="题录线索")
+        result = enrich(issue, {}, {"x": old})
+        self.assertEqual(result["cards"][0]["lead"], "")
 
     def test_partial_edition_preserves_rank_and_local_candidates(self):
         for count in (10, 19, 20):

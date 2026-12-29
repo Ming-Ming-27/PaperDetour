@@ -533,6 +533,15 @@ function tools(card, url) {
   return area;
 }
 
+// Keep legacy feeds from presenting the search prompt as a summary.
+function previewLead(card){
+  const text=str(card.lead);
+  return text===str(card.question)||str(card.basis)==='题录线索'?'':text;
+}
+function previewBasis(card){
+  if(str(card.basis)==='题录线索'||(str(card.lead)&&!previewLead(card)))return '仅有题录 · 尚无摘要导读';
+  return str(card.basis).replace('摘要导读','速览 · 非完整摘要');
+}
 function inclusion(card){
   const note=str(edition(card).inclusionNote);
   const matches=Array.isArray(card.matches)?[...new Set(card.matches.map(str).filter(Boolean))]:[];
@@ -543,7 +552,7 @@ function inclusion(card){
   paragraph(hints,'个人样本',card.similarityReason);
   matches.forEach((reason,i)=>paragraph(hints,'命中原因 '+(i+1),reason));
   paragraph(hints,'命中路径',card.origin);
-  paragraph(hints,'检索问题',card.question);
+  paragraph(hints,'检索主题提示（编辑整理）',card.question);
   paragraph(hints,'迁移猜想 · 待验证',card.bridge);
   paragraph(hints,'适用边界',card.boundary);
   return hints;
@@ -554,15 +563,15 @@ function paper(card, index) {
   const url = publicLink(card.url);
   const meta = make('div', '', 'meta');
   meta.append(make('span', String(index + 1).padStart(2, '0') + '　' + labels[card.lane], 'tag'),
-    make('span', [str(card.venue), Number.isInteger(card.year) && card.year].filter(Boolean).join(' · ')));
+    make('span', [str(card.venue) && '来源 · '+str(card.venue), Number.isInteger(card.year) && card.year].filter(Boolean).join(' · ')));
   if (url) meta.append(link(url, '读原文'));
   const heading = make('h2', str(card.zhTitle) || str(card.title) || '未命名论文');
   heading.dir = 'auto';
   el.append(meta, heading);
-  if(str(card.zhTitle)) el.append(make('p',str(card.title),'original'));
+  if(str(card.zhTitle)) el.append(make('p','英文题名 · '+str(card.title),'original'));
   if(!edition(card).method){
-    if(str(card.basis))el.append(make('span',str(card.basis).replace('摘要导读','速览 · 非完整摘要'),'basis'));
-    if(str(card.lead))el.append(make('p',str(card.lead),'lead'));
+    if(previewBasis(card))el.append(make('span',previewBasis(card),'basis'));
+    if(previewLead(card))el.append(make('p',previewLead(card),'lead'));
     paragraph(el, '研究问题', card.problem);
     paragraph(el, '方法与发现', card.mechanism);
   }

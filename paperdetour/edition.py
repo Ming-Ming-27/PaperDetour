@@ -44,6 +44,25 @@ def valid_title(name):
     return not re.search(r"(.+?)\1{3}", compact)
 
 
+def radiomics_ok(source, translation):
+    """Avoid silently turning a quantitative method into a clinical specialty."""
+    return (not re.search(r"\bradiomics\b", source, re.I)
+            or "影像组学" in translation or "放射组学" in translation)
+
+
+def translated_title(source, candidate, *, reviewed=False):
+    # PMID 43113166. Exact match only; a longer subtitle can identify a different review.
+    if re.fullmatch(r"Radiomics in Hepatology\.?", " ".join(source.split()), re.I):
+        return "影像组学在肝病学中的应用"
+    # Reviewed titles may contain scientific notation such as Greek letters.
+    if reviewed:
+        if not isinstance(candidate, str) or not re.search(r"[\u4e00-\u9fff]", candidate):
+            return ""
+    elif not valid_title(candidate):
+        return ""
+    return candidate if radiomics_ok(source, candidate) else ""
+
+
 def public_only(issue):
     public = {k: issue[k] for k in ("date", "demo", "sources") if k in issue}
     public["cards"] = [{k: c[k] for k in CARD_FIELDS if k in c} for c in issue["cards"]]
@@ -77,43 +96,51 @@ def preview_inputs(issue, edits):
 
 def enrich(issue, translations, edits, previews=None):
     seen = set()
-    bilingual = []
+    published = []
+    translated = 0
+    scope = issue.get("scope")
+    keep_selection = isinstance(scope, dict) and scope.get("version") == 2
     for card in issue["cards"]:
         edit = edits.get(card["id"])
+        candidate = edit.get("zhTitle") if edit else translations.get(card["title"])
+        name = translated_title(card["title"], candidate, reviewed=bool(edit))
+        if not name and not keep_selection:
+            continue
+        translated += bool(name)
+        card["zhTitle"] = name
+        card["lead"] = ""
+        card["basis"] = "暂无可用摘要节选"
         if edit:
-            # Reviewed titles can contain scientific notation such as Greek letters.
-            if isinstance(edit.get("zhTitle"), str) and re.search(r"[\u4e00-\u9fff]", edit["zhTitle"]):
-                card.update({key: edit[key] for key in ("zhTitle", "lead", "cue", "basis")})
-                if not issue.get("scope"):
-                    card["lane"] = edit["lane"]
-                bilingual.append(card)
-            continue
-        name = translations.get(card["title"], "")
-        if not valid_title(name):
-            continue
-        sentence = (previews or {}).get(card["id"], "")
-        lead = translations.get(sentence) if sentence else None
-        if (valid_title(lead) and len(lead) <= 100 and sentence not in lead
-                and not re.search(r"(?:[A-Za-z]+\s+){2}[A-Za-z]+", lead)):
-            card.update(zhTitle=name, lead=lead, basis="摘要节选 · 机器翻译，待核对")
+            if edit.get("lead") and edit["lead"] != card.get("question"):
+                card.update(lead=edit["lead"], basis=edit["basis"])
+            card["cue"] = edit.get("cue", "")
+            if not scope:
+                card["lane"] = edit["lane"]
         else:
-            card.update(zhTitle=name, lead=card.get("question", ""), basis="题录线索")
-        bilingual.append(card)
-        guide = next((guide for pattern, guide in PROMPTS
-                      if guide not in seen and re.search(pattern, card["title"], re.I)), "")
-        seen.add(guide)
-        card["cue"] = guide
+            sentence = (previews or {}).get(card["id"], "")
+            if sentence:
+                lead = translations.get(sentence)
+                card["basis"] = "摘要节选待核对"
+                if (valid_title(lead) and len(lead) <= 100 and sentence not in lead
+                        and lead != card.get("question") and radiomics_ok(sentence, lead)
+                        and not re.search(r"(?:[A-Za-z]+\s+){2}[A-Za-z]+", lead)):
+                    card.update(lead=lead, basis="摘要节选 · 机器翻译，待核对")
+            guide = next((guide for pattern, guide in PROMPTS
+                          if guide not in seen and re.search(pattern, card["title"], re.I)), "")
+            seen.add(guide)
+            card["cue"] = guide
+        if not name:
+            card["basis"] = "中文题名待核对 · " + card["basis"]
+        published.append(card)
     total = len(issue["cards"])
-    translated = len(bilingual)
     print(f"Chinese coverage: {translated}/{total}")
-    if not total or translated < min(total, MIN_PARTIAL):
+    if not total or (not keep_selection and translated < min(total, MIN_PARTIAL)):
         raise ValueError("Incomplete Chinese title set. Retaining last publication.")
     # Preserve the editorial order only when replaying the complete launch edition.
-    if not issue.get("scope") and translated == total and set(edits) == {c["id"] for c in bilingual}:
+    if not scope and translated == total and set(edits) == {c["id"] for c in published}:
         positions = {pid: i for i, pid in enumerate(edits)}
-        bilingual.sort(key=lambda c: positions[c["id"]])
-    # Keep the full candidate list locally. Only the returned issue is published.
-    return public_only({**issue, "cards": bilingual})
+        published.sort(key=lambda c: positions[c["id"]])
+    return public_only({**issue, "cards": published})
 
 
 def main():
