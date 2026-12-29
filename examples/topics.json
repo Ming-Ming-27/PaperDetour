@@ -4,11 +4,12 @@
     "lane": "focus",
     "topic": "跨模态影像表征",
     "query": "multimodal medical imaging",
-    "terms": "multimodal imaging fusion representation segmentation cross modal image features anatomy lesions",
-    "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
-    "source": "Deep learning for multi-modal medical image segmentation: a survey and comparative study",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/41082044/",
-    "kind": "综述"
+    "terms": "medical imaging multimodal fusion representation segmentation cross modal image features anatomy lesions MRI CT PET SPECT ultrasound",
+    "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
+    "source": "A comprehensive review of techniques, algorithms, advancements, challenges, and clinical applications of multi-modal medical image fusion for improved diagnosis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40946521/",
+    "kind": "综述",
+    "supplement": "multimodal image fusion"
   },
   {
     "id": "longitudinal",
@@ -16,10 +17,11 @@
     "topic": "纵向影像与病灶变化",
     "query": "longitudinal imaging lesions",
     "terms": "longitudinal imaging progression temporal change followup serial prior scans tracking lesion matching detection",
-    "question": "比较多次检查时，怎样区分病灶的真实变化、漏检和匹配错误？",
+    "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
     "source": "Comparative reasoning in radiology artificial intelligence: longitudinal and reference-case approaches",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42969407/",
-    "kind": "综述"
+    "kind": "综述",
+    "supplement": ""
   },
   {
     "id": "response",
@@ -27,10 +29,11 @@
     "topic": "疗效评价与生存预测",
     "query": "imaging treatment response",
     "terms": "imaging radiomics treatment response survival outcome recurrence prognosis risk stratification biomarker oncology",
-    "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
+    "question": "影像组学如何预测疗效或生存结局？哪些结果已在独立人群中验证？",
     "source": "Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33349519/",
-    "kind": "综述"
+    "kind": "综述",
+    "supplement": "imaging survival prediction"
   },
   {
     "id": "reports",
@@ -38,10 +41,35 @@
     "topic": "影像报告生成与事实核查",
     "query": "radiology report generation",
     "terms": "radiology report generation radiologist factual accuracy hallucination omission errors findings impression grounding",
-    "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
+    "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
     "source": "Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42715525/",
-    "kind": "综述"
+    "kind": "综述",
+    "supplement": ""
+  },
+  {
+    "id": "vlm",
+    "lane": "learn",
+    "topic": "医学视觉语言模型与评测",
+    "query": "medical vision language",
+    "terms": "medical radiology vision language models multimodal evaluation benchmark grounding localization image reliance robustness calibration confidence safety",
+    "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
+    "source": "Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43096762/",
+    "kind": "范围综述",
+    "supplement": "vision language models"
+  },
+  {
+    "id": "hallucination",
+    "source": "Vision-language models in diagnostic imaging: review of technical advances, clinical validation, and practical deployment",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41483727/",
+    "kind": "叙述综述",
+    "topic": "医学视觉语言模型的幻觉与报告错误",
+    "query": "radiology hallucination",
+    "terms": "medical imaging vision language radiology hallucination hallucinations factual errors reporting omission findings accuracy validation complex cases",
+    "lane": "focus",
+    "question": "生成报告里有哪些事实错误，简单与复杂病例的错误情况有何不同？",
+    "supplement": "medical hallucinations"
   },
   {
     "id": "registration",
@@ -49,21 +77,11 @@
     "topic": "图像配准与对应关系",
     "query": "medical image registration",
     "terms": "registration correspondence alignment matching multimodal anatomical deformation deformable landmarks consistency uncertainty",
-    "question": "怎样评估两幅图像中相应结构的对齐程度，以及没有可靠对应的区域？",
+    "question": "不同配准方法用什么指标衡量对应关系，怎样描述匹配的不确定性？",
     "source": "A survey on deep learning in medical image registration: New technologies, uncertainty, evaluation metrics, and beyond",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39612808/",
-    "kind": "综述"
-  },
-  {
-    "id": "vlm",
-    "lane": "learn",
-    "topic": "医学视觉语言模型与评测",
-    "query": "medical vision language",
-    "terms": "medical radiology vision language models multimodal evaluation benchmark grounding localization visual reasoning reliability",
-    "question": "评价视觉语言模型时，如何分别衡量回答的正确性和相关影像区域的定位能力？",
-    "source": "Knowledge to Sight: Reasoning over Visual Attributes via Knowledge Decomposition for Abnormality Grounding",
-    "url": "https://openaccess.thecvf.com/content/WACV2026/papers/Li_Knowledge_to_Sight_Reasoning_over_Visual_Attributes_via_Knowledge_Decomposition_WACV_2026_paper.pdf",
-    "kind": "原始研究"
+    "kind": "综述",
+    "supplement": "dense visual correspondence"
   },
   {
     "id": "synthesis",
@@ -71,10 +89,11 @@
     "topic": "影像生成与重建",
     "query": "medical image synthesis",
     "terms": "medical imaging synthesis reconstruction generative translation diffusion flow matching consistency fidelity artifacts",
-    "question": "合成或重建的影像能否保留原始检查中的关键结构和异常？",
+    "question": "生成和重建影像的方法如何评价图像质量和适用范围？",
     "source": "Diffusion models in medical imaging: A comprehensive survey",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37295311/",
-    "kind": "综述"
+    "kind": "综述",
+    "supplement": "image generation diffusion"
   },
   {
     "id": "validation",
@@ -82,21 +101,47 @@
     "topic": "数据集与外部验证",
     "query": "imaging external validation",
     "terms": "imaging dataset external validation multicenter prospective generalization cohort annotation reproducibility clinical utility reader study",
-    "question": "换到另一家医院或独立数据集后，影像指标还能提供多少额外信息？",
-    "source": "Imaging biomarker roadmap for cancer studies",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/27725679/",
-    "kind": "综述"
+    "question": "医院、扫描仪或样本人群变化后，内部验证与外部验证之间的性能差距有多大？",
+    "source": "Assessing the generalizability of artificial intelligence in radiology: a systematic review of performance across different clinical settings",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41377327/",
+    "kind": "系统综述",
+    "supplement": "medical imaging dataset"
+  },
+  {
+    "id": "quantitative",
+    "source": "Quantitative imaging biomarkers: a review of statistical methods for technical performance assessment",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24919831/",
+    "kind": "综述",
+    "topic": "定量影像的重复性与再现性",
+    "query": "quantitative imaging repeatability",
+    "terms": "quantitative imaging biomarkers repeatability reproducibility measurement precision variability test retest scanner protocol bias",
+    "lane": "learn",
+    "question": "同一条件重复测量的波动有多大？更换扫描仪或采集条件以后还能复现吗？",
+    "supplement": "imaging biomarker reproducibility"
+  },
+  {
+    "id": "pathology",
+    "source": "Artificial intelligence in digital pathology: a systematic review and meta-analysis of diagnostic test accuracy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38704465/",
+    "kind": "系统综述与荟萃分析",
+    "topic": "数字病理与全切片评价",
+    "query": "digital pathology AI",
+    "terms": "digital pathology computational histopathology whole slide imaging WSI diagnostic accuracy validation bias patient selection reference standard",
+    "lane": "learn",
+    "question": "如何选择病例、分开开发集与验证集，并用病理参考标准评估全切片诊断表现？",
+    "supplement": "whole slide pathology"
   },
   {
     "id": "agents",
     "lane": "wander",
-    "topic": "智能体与交互环境",
-    "query": "computer agents benchmark",
-    "terms": "agents interactive environment trajectories sandbox tasks tools evaluation multimodal computer execution benchmark",
-    "question": "如何在真实或模拟环境中检查智能体完成了哪些步骤，最终产物是否符合要求？",
-    "source": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
-    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
-    "kind": "基准"
+    "topic": "智能体的工具使用与评测",
+    "query": "medical agents evaluation",
+    "terms": "agents multimodal clinical workflows planning tools execution evaluation reliability safety validation environment benchmark trajectory",
+    "question": "智能体接入了哪些工具，评测覆盖哪些执行环节、安全风险和实际结局？",
+    "source": "Multimodal artificial intelligence agents in healthcare: a scoping review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43073317/",
+    "kind": "范围综述",
+    "supplement": "multimodal agents"
   },
   {
     "id": "standards",
@@ -104,10 +149,11 @@
     "topic": "数据标准与复用",
     "query": "data interoperability standards",
     "terms": "scientific biomedical data metadata harmonization interoperability standards reuse datasets quality FAIR schema terminology",
-    "question": "不同来源的数据合并使用前，需要统一哪些字段、单位和时间定义？",
-    "source": "The FAIR Guiding Principles for scientific data management and stewardship",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/26978244/",
-    "kind": "其他"
+    "question": "不同数据标准如何互转，在跨机构交换数据时分别有哪些限制？",
+    "source": "Common data models and data standards for tabular health data: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41233809/",
+    "kind": "系统综述",
+    "supplement": ""
   },
   {
     "id": "video",
@@ -115,9 +161,10 @@
     "topic": "通用视觉与视频生成",
     "query": "video generation consistency",
     "terms": "video generation world models dynamics tracking prediction temporal consistency motion identity coherence reasoning",
-    "question": "如何分开评估生成视频中运动是否流畅、同一对象的身份和外观是否保持一致？",
-    "source": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
-    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Huang_VBench_Comprehensive_Benchmark_Suite_for_Video_Generative_Models_CVPR_2024_paper.pdf",
-    "kind": "基准"
+    "question": "生成视频的单帧质量和时间一致性分别如何评价？",
+    "source": "Text-to-video generators: a comprehensive survey",
+    "url": "https://doi.org/10.1186/s40537-025-01314-3",
+    "kind": "综述",
+    "supplement": ""
   }
 ]

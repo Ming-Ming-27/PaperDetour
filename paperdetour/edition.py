@@ -70,10 +70,11 @@ def public_only(issue):
     if isinstance(scope, dict) and scope.get("version") == 2:
         public["scope"] = {
             "version": 2, "semantic": scope.get("semantic") is True,
+            "broad": scope.get("broad") if isinstance(scope.get("broad"), str) else "",
             "methods": [s for s in scope.get("methods", []) if isinstance(s,str)][:12],
             "counts": {k: v for k,v in scope.get("counts", {}).items()
                        if k in ("raw","merged","shortlist","selected") and type(v) is int},
-            "topics": [{k:t[k] for k in ("topic","question","kind","source","url","query","lane")
+            "topics": [{k:t[k] for k in ("topic","question","kind","source","url","query","lane","terms")
                         if isinstance(t.get(k),str)} for t in scope.get("topics", []) if isinstance(t,dict)],
         }
     return public

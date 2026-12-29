@@ -129,9 +129,9 @@ def assemble(today, rows, audit, bank, previous=None, preview_sources=None, enco
         if group:
             ok = sum('count' in a for a in group)
             route_counts.append(f"{label} · {ok}/{len(group)} 次成功，去重前 {sum(a.get('count',0) for a in group)} 条")
-    scope = dict(version=2, counts=count, semantic=vectors is not None,
+    scope = dict(version=2, counts=count, semantic=vectors is not None, broad=hybrid.BROAD,
                  methods=["近 14 天 · BM25 综合词和分主题并行"] + route_counts,
-                 topics=[dict({k:t[k] for k in ('topic','question','kind','source','url','lane')},
+                 topics=[dict({k:t[k] for k in ('topic','question','kind','source','url','lane','terms')},
                               query=' / '.join(filter(None,[t["query"],extra[t["id"]]]))) for t in bank])
     return dict(date=today.isoformat(), cards=out, sources=names, demo=False, scope=scope)
 

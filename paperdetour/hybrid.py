@@ -15,15 +15,7 @@ BROAD = ("medical imaging radiology mri ct radiography ultrasound image synthesi
 def routes(topics):
     # Parallel public topic searches, with a second vocabulary for tasks that
     # shouldn't have to mention an imaging modality or a proposed mechanism.
-    extra = {
-        'registration': 'dense visual correspondence',
-        'response': 'imaging survival prediction',
-        'synthesis': 'image generation diffusion',
-        'validation': 'medical imaging dataset',
-        'vlm': 'vision language models',
-        'agents': 'multimodal agents',
-    }
-    return [dict(id=t['id'], direct=t['query'], problem=extra.get(t['id'], ''), mechanism='')
+    return [dict(id=t['id'], direct=t['query'], problem=t.get('supplement', ''), mechanism='')
             for t in topics]
 
 

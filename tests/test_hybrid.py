@@ -16,10 +16,19 @@ class HybridTest(unittest.TestCase):
 
     def test_topic_routes_are_not_old_conjectures(self):
         routes=hybrid.routes(self.topics)
-        self.assertEqual(len({t['id'] for t in routes}),11)
-        self.assertEqual(sum(bool(t[k]) for t in routes for k in core.ROUTES),17)
+        self.assertEqual(len({t['id'] for t in routes}),14)
+        self.assertEqual(sum(bool(t[k]) for t in routes for k in core.ROUTES),24)
         self.assertNotIn("analogical problem solving",json.dumps(routes))
         self.assertTrue(all(t["source"] and t["url"].startswith("https://") for t in self.topics))
+
+    def test_queries_are_review_backed_and_do_not_send_chinese_notes(self):
+        self.assertTrue(all('综述' in t['kind'] for t in self.topics))
+        q = {x['id']: x for x in hybrid.routes(self.topics)}
+        self.assertEqual(q['hallucination']['direct'], 'radiology hallucination')
+        self.assertEqual(q['agents']['direct'], 'medical agents evaluation')
+        self.assertEqual(q['pathology']['problem'], 'whole slide pathology')
+        self.assertTrue(all(t['question'] not in str(q) for t in self.topics))
+        self.assertTrue(all(t['query'] == q[t['id']]['direct'] for t in self.topics))
 
     def test_no_automatic_seat_for_weak_single_word(self):
         rows=core.merge([dict(title="A general data point",venue="Nature"),
@@ -55,6 +64,8 @@ class HybridTest(unittest.TestCase):
         issue['scope']['topics'][0]['notes']='forbidden'
         result=edition.public_only(issue)
         self.assertNotIn('forbidden',json.dumps(result))
+        self.assertEqual(result['scope']['broad'],hybrid.BROAD)
+        self.assertEqual(result['scope']['topics'][0]['terms'],self.topics[0]['terms'])
         self.assertTrue(result['cards'][0]['matches'])
         self.assertNotIn('abstract',result['cards'][0])
 
