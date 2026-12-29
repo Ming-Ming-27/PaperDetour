@@ -5,9 +5,13 @@
 
 [每日一读](https://mingzeze.com/paperdetour) · [技术报告](docs/REPORT.zh.md) · [中文使用指南](docs/START_ZH.md) · [Prior work](docs/PRIOR_ART.md) · [Evaluation](docs/EVALUATION.md) · [Agent instructions](SKILL.md)
 
-A clinic fills all 100 appointments on Monday and Tuesday. Demand looks identical until you notice that Monday filled in five minutes and Tuesday took all day. A paper on [retail stockouts](https://doi.org/10.1016/j.ijpe.2013.04.039) suggests checking when capacity ran out. How many people tried to book after that? A history of reading forecasting papers could have steered the search toward another forecasting model before anyone asked that question.
+Imagine you have just learned that image registration means aligning two photos. Slide one street photo sideways by exactly one window. The windows still line up. The only door on the building has moved. **How did the algorithm decide which windows correspond in the first place?**
 
-**Our hypothesis** is that delaying preferences until after retrieval may leave more room for useful, unfamiliar approaches. The clinic analogy is illustrative. The effect on research decisions remains untested.
+![Two pairs of street photos. Repeated windows line up in both pairs. Only the pair on the right also aligns the door.](docs/windows.svg)
+
+A [classic survey](https://www.sciencedirect.com/science/article/abs/pii/S0262885603001379) gives the beginner a new search term. Feature matching leads to SIFT and SuperGlue. A detour into audio recognition suggests checking whether several landmarks agree on the same offset. Try `python -m examples.windows` to see exactly where the hand-written connection enters the search.
+
+**Our hypothesis** is that delaying preferences until after retrieval may leave more room for useful, unfamiliar approaches. This example is curated. The effect on research decisions remains untested.
 
 [Read online](https://mingzeze.com/paperdetour) · [Web report](https://mingzeze.com/paperdetour/report) · [Daily metadata](https://github.com/Ming-Ming-27/PaperDetour/blob/daily/feed.json)
 
