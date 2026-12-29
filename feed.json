@@ -2,11 +2,11 @@
   "date": "2026-12-30",
   "demo": false,
   "sources": [
-    "europepmc 22/22 · 159 条",
-    "crossref 20/20 · 204 条",
-    "arxiv 20/20 · 327 条",
+    "europepmc 29/29 · 194 条",
+    "crossref 27/27 · 269 条",
+    "arxiv 27/27 · 358 条",
     "pubmed 4/4 · 0 条",
-    "semanticscholar 4/4 · 10 条"
+    "semanticscholar 4/4 · 13 条"
   ],
   "cards": [
     {
@@ -16,7 +16,7 @@
       "year": 2026,
       "venue": "arXiv",
       "lane": "focus",
-      "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
+      "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
       "origin": "arxiv · 跨模态影像表征",
       "zhTitle": "越南统一医学愿景-语言学习全方位图像模式：多模式数据集和基准",
       "lead": "现有数据集基本上都采用特定模式，包括X光、CT或MRI单独而不是联合数据，而PET/CT的代表性仍然不足。",
@@ -24,9 +24,8 @@
       "basis": "摘要节选 · 机器翻译，待核对",
       "matches": [
         "arxiv 检索词 · multimodal medical imaging",
-        "BM25 命中 image、imaging、medical、multimodal",
+        "BM25 命中 ct、image、imaging、medical、mri",
         "E5 主题近邻 · 跨模态影像表征",
-        "E5 题意相近 · Deep learning for multi-modal medical image segmentation: a survey and comparative study",
         "综合领域 BM25 · 第 1 位"
       ]
     },
@@ -37,7 +36,7 @@
       "year": 2026,
       "venue": "arXiv",
       "lane": "learn",
-      "question": "怎样评估两幅图像中相应结构的对齐程度，以及没有可靠对应的区域？",
+      "question": "不同配准方法用什么指标衡量对应关系，怎样描述匹配的不确定性？",
       "origin": "arxiv · 图像配准与对应关系",
       "zhTitle": "腹部多模态图像配准：先用器官结构粗对齐，再校正局部形变",
       "lead": "两幅图里器官的外观差别很大，直接比较灰度容易出错。作者先用器官概率图确定大致位置，再在器官周围估计剩余形变。他们还把在肝脏上训练的网络直接用于其他器官。",
@@ -53,24 +52,23 @@
       ]
     },
     {
-      "id": "0acc85cbacdcc776df8f",
-      "title": "SciVisAgentBench: A Benchmark for Evaluating Scientific Data Analysis and Visualization Agents.",
-      "url": "https://doi.org/10.1109/tvcg.2026.3767835",
+      "id": "f7e08c688fdcdc4c7089",
+      "title": "Capabilities of Gemini 4 in Medicine",
+      "url": "https://arxiv.org/abs/2612.38225",
       "year": 2026,
-      "venue": "IEEE transactions on visualization and computer graphics",
+      "venue": "arXiv",
       "lane": "wander",
-      "question": "如何在真实或模拟环境中检查智能体完成了哪些步骤，最终产物是否符合要求？",
-      "origin": "europepmc · 智能体与交互环境",
-      "zhTitle": "科学分析和可视性工具评价基准。",
-      "lead": "我们提出了科学远景署(ScivisAgentBench),这是评估科学数据分析和可视化剂的全面和可扩展的基准。",
-      "cue": "任务完成是由模型自报，还是通过执行记录和最终状态核实？",
-      "basis": "摘要节选 · 机器翻译，待核对",
+      "question": "智能体接入了哪些工具，评测覆盖哪些执行环节、安全风险和实际结局？",
+      "origin": "arxiv · 智能体的工具使用与评测",
+      "zhTitle": "基米4子四子医学能力",
+      "lead": "",
+      "cue": "",
+      "basis": "暂无可用摘要节选",
       "matches": [
-        "europepmc 检索词 · multimodal agents",
-        "BM25 命中 agents、benchmark、evaluation、multimodal、tasks",
-        "E5 主题近邻 · 智能体与交互环境",
-        "E5 题意相近 · OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
-        "综合领域 BM25 · 第 24 位"
+        "arxiv 检索词 · medical agents evaluation",
+        "BM25 命中 benchmark、clinical、evaluation、execution、medical",
+        "E5 主题近邻 · 智能体的工具使用与评测",
+        "综合领域 BM25 · 第 21 位"
       ]
     },
     {
@@ -80,17 +78,39 @@
       "year": 2026,
       "venue": "arXiv",
       "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
-      "origin": "arxiv · 影像报告生成与事实核查",
+      "question": "生成报告里有哪些事实错误，简单与复杂病例的错误情况有何不同？",
+      "origin": "arxiv · 医学视觉语言模型的幻觉与报告错误",
       "zhTitle": "医学反应首先错误的地方：用于测空和校正的逻辑- 深修的语义树",
       "lead": "为了克服这些限制，我们提议建立 \" 第一次戒酒觉醒 \" 探测和矫正的统一框架 \"。",
       "cue": "",
       "basis": "摘要节选 · 机器翻译，待核对",
       "matches": [
-        "BM25 命中 generation、grounding、hallucination、radiology、report",
+        "arxiv 检索词 · radiology hallucination",
+        "arxiv 检索词 · medical hallucinations",
+        "BM25 命中 hallucination、hallucinations、language、medical、radiology",
+        "E5 主题近邻 · 医学视觉语言模型的幻觉与报告错误",
+        "综合领域 BM25 · 第 2 位"
+      ]
+    },
+    {
+      "id": "5f2e250f88e9139cd26d",
+      "title": "A Survey of 3D CT Report Generation: From Volume to Text",
+      "url": "https://arxiv.org/abs/2612.35529",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
+      "origin": "arxiv · 影像报告生成与事实核查",
+      "zhTitle": "调查3D CT报告编制：从量到量",
+      "lead": "计算断层摄影是一种广泛使用的医学成像技术，可产生人体内部结构的三维图像。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "arxiv 检索词 · radiology report generation",
+        "BM25 命中 findings、generation、radiology、report",
         "E5 主题近邻 · 影像报告生成与事实核查",
         "题名词重合 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 2 位"
+        "综合领域 BM25 · 第 3 位"
       ]
     },
     {
@@ -100,7 +120,7 @@
       "year": 2026,
       "venue": "IEEE journal of biomedical and health informatics",
       "lane": "learn",
-      "question": "评价视觉语言模型时，如何分别衡量回答的正确性和相关影像区域的定位能力？",
+      "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
       "origin": "europepmc · 医学视觉语言模型与评测",
       "zhTitle": "医学视觉语言模型中多区域有根据的理性的等级性语义一致。",
       "lead": "当多重异常以同样的医学形象共存时，值得信赖的基础和推理仍然具有挑战性。",
@@ -109,10 +129,131 @@
       "matches": [
         "europepmc 检索词 · medical vision language",
         "europepmc 检索词 · vision language models",
-        "BM25 命中 evaluation、grounding、language、medical、models",
+        "BM25 命中 evaluation、grounding、image、language、medical",
         "E5 主题近邻 · 医学视觉语言模型与评测",
-        "E5 题意相近 · Knowledge to Sight: Reasoning over Visual Attributes via Knowledge Decomposition for Abnormality Grounding",
-        "综合领域 BM25 · 第 3 位"
+        "E5 题意相近 · Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
+        "综合领域 BM25 · 第 4 位"
+      ]
+    },
+    {
+      "id": "d093d739e797895f1763",
+      "title": "Radiomics in PSMA-PET imaging for prostate cancer: challenges and future directions toward multimodal artificial intelligence.",
+      "url": "https://doi.org/10.1186/s41824-026-00349-w",
+      "year": 2026,
+      "venue": "EJNMMI reports",
+      "lane": "learn",
+      "question": "同一条件重复测量的波动有多大？更换扫描仪或采集条件以后还能复现吗？",
+      "origin": "europepmc · 定量影像的重复性与再现性",
+      "zhTitle": "",
+      "lead": "",
+      "cue": "",
+      "basis": "中文题名待核对 · 暂无可用摘要节选",
+      "matches": [
+        "europepmc 检索词 · quantitative imaging repeatability",
+        "BM25 命中 imaging、precision、quantitative、repeatability、variability",
+        "E5 题意相近 · Quantitative imaging biomarkers: a review of statistical methods for technical performance assessment",
+        "综合领域 BM25 · 第 13 位"
+      ]
+    },
+    {
+      "id": "6a6762ad7f52812915a7",
+      "title": "Multimodal and Multiregional Radiomics with Artificial Intelligence in Breast Cancer: A Narrative Review of Clinical Applications, Evidence Maturity and Translational Barriers.",
+      "url": "https://doi.org/10.2147/bctt.s651880",
+      "year": 2026,
+      "venue": "Breast cancer (Dove Medical Press)",
+      "lane": "focus",
+      "question": "影像组学如何预测疗效或生存结局？哪些结果已在独立人群中验证？",
+      "origin": "europepmc · 疗效评价与生存预测",
+      "zhTitle": "",
+      "lead": "",
+      "cue": "",
+      "basis": "中文题名待核对 · 摘要节选待核对",
+      "matches": [
+        "europepmc 检索词 · imaging survival prediction",
+        "BM25 命中 imaging、radiomics、recurrence、response、risk",
+        "E5 主题近邻 · 疗效评价与生存预测",
+        "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
+        "综合领域 BM25 · 第 10 位"
+      ]
+    },
+    {
+      "id": "69de95634578363af3ce",
+      "title": "Anatomically Guided Latent Diffusion for Brain MRI Progression Modeling.",
+      "url": "https://doi.org/10.1109/tmi.2026.3766843",
+      "year": 2026,
+      "venue": "IEEE Trans Med Imaging",
+      "lane": "focus",
+      "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
+      "origin": "europepmc · 纵向影像与病灶变化",
+      "zhTitle": "用于脑磁共振成型的脑力磁共振成像的解解剖方向热液喷发。",
+      "lead": "准确模拟纵向脑部磁共振分机的进展对于了解神经退化性疾病和预测个性化结构变化至关重要。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 longitudinal、progression、scans、temporal",
+        "E5 主题近邻 · 纵向影像与病灶变化",
+        "重点来源 · IEEE Trans Med Imaging",
+        "由来源独立扫描发现",
+        "综合领域 BM25 · 第 11 位"
+      ]
+    },
+    {
+      "id": "268f70fda396768098e2",
+      "title": "JEPGeR: Joint-Embedding Prediction for 3D Fetal Brain MRI Generation from Radiology Reports",
+      "url": "https://arxiv.org/abs/2612.44194",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
+      "origin": "arxiv · 影像报告生成与事实核查",
+      "zhTitle": "",
+      "lead": "然而，由于获取方面的挑战、数据共享限制和临床覆盖面有限，具有代表性的三维(3D)数据集仍然很少。",
+      "cue": "",
+      "basis": "中文题名待核对 · 摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "arxiv 检索词 · radiology report generation",
+        "BM25 命中 accuracy、findings、generation、radiology、report",
+        "综合领域 BM25 · 第 6 位"
+      ]
+    },
+    {
+      "id": "7a0b38df51088e9ab307",
+      "title": "Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT",
+      "url": "https://arxiv.org/abs/2612.34024",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "不同配准方法用什么指标衡量对应关系，怎样描述匹配的不确定性？",
+      "origin": "arxiv · 图像配准与对应关系",
+      "zhTitle": "保留引力，移动体体：用于纵向PSMA PET/CT的量-量-量- 保存深度注册",
+      "lead": "我们提议为这项任务建立一个保护损害登记框架，并在2026年PSMAReg的“学习2Reg 2026”挑战中加以评估。",
+      "cue": "对齐误差测在整体轮廓上，还是测在真正需要对应的局部位置？",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 alignment、consistency、deformable、deformation、registration",
+        "E5 主题近邻 · 图像配准与对应关系",
+        "由来源独立扫描发现",
+        "综合领域 BM25 · 第 7 位"
+      ]
+    },
+    {
+      "id": "954758c41d9422f8ba34",
+      "title": "Disease Foundation",
+      "url": "https://arxiv.org/abs/2612.41372",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
+      "origin": "arxiv · 医学视觉语言模型与评测",
+      "zhTitle": "疾病基金会基金会",
+      "lead": "医疗成像的视觉语言模型主要是通过对比学习，将图像与放射报告相匹配的培训。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 image、language、localization、medical、models",
+        "E5 主题近邻 · 医学视觉语言模型与评测",
+        "E5 题意相近 · Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
+        "综合领域 BM25 · 第 9 位"
       ]
     },
     {
@@ -122,7 +263,7 @@
       "year": 2026,
       "venue": "Seminars in liver disease",
       "lane": "focus",
-      "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
+      "question": "影像组学如何预测疗效或生存结局？哪些结果已在独立人群中验证？",
       "origin": "europepmc · 疗效评价与生存预测",
       "zhTitle": "影像组学在肝病学中的应用",
       "lead": "",
@@ -137,126 +278,23 @@
       ]
     },
     {
-      "id": "69de95634578363af3ce",
-      "title": "Anatomically Guided Latent Diffusion for Brain MRI Progression Modeling.",
-      "url": "https://doi.org/10.1109/tmi.2026.3766843",
-      "year": 2026,
-      "venue": "IEEE Trans Med Imaging",
-      "lane": "focus",
-      "question": "比较多次检查时，怎样区分病灶的真实变化、漏检和匹配错误？",
-      "origin": "europepmc · 纵向影像与病灶变化",
-      "zhTitle": "用于脑磁共振成型的脑力磁共振成像的解解剖方向热液喷发。",
-      "lead": "准确模拟纵向脑部磁共振分机的进展对于了解神经退化性疾病和预测个性化结构变化至关重要。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 longitudinal、progression、scans、temporal",
-        "E5 主题近邻 · 纵向影像与病灶变化",
-        "重点来源 · IEEE Trans Med Imaging",
-        "由来源独立扫描发现",
-        "综合领域 BM25 · 第 10 位"
-      ]
-    },
-    {
-      "id": "5f2e250f88e9139cd26d",
-      "title": "A Survey of 3D CT Report Generation: From Volume to Text",
-      "url": "https://arxiv.org/abs/2612.35529",
+      "id": "52d5a226f6a4dbd04577",
+      "title": "Anatomical-Metabolic Alignment for Self-Supervised PET/CT Representation Learning",
+      "url": "https://arxiv.org/abs/2612.42333",
       "year": 2026,
       "venue": "arXiv",
       "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
-      "origin": "arxiv · 影像报告生成与事实核查",
-      "zhTitle": "调查3D CT报告编制：从量到量",
-      "lead": "计算断层摄影是一种广泛使用的医学成像技术，可产生人体内部结构的三维图像。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "arxiv 检索词 · radiology report generation",
-        "BM25 命中 findings、generation、radiology、report",
-        "E5 主题近邻 · 影像报告生成与事实核查",
-        "题名词重合 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 4 位"
-      ]
-    },
-    {
-      "id": "589748bf8c05ec724b53",
-      "title": "Synthetic Data in Medical Imaging: Beyond Realism Toward Fit-for-Purpose Evaluation.",
-      "url": "https://doi.org/10.1093/bjr/tqag309",
-      "year": 2026,
-      "venue": "The British journal of radiology",
-      "lane": "learn",
-      "question": "合成或重建的影像能否保留原始检查中的关键结构和异常？",
-      "origin": "europepmc · 影像生成与重建",
-      "zhTitle": "《医学成像中的合成数据：超越现实，实现适合目标的评价》。",
-      "lead": "然而，光凭视觉现实并不能证明合成数据在临床上是有效或有用的。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 diffusion、fidelity、generative、imaging、medical",
-        "E5 主题近邻 · 影像生成与重建",
-        "题名词重合 · Diffusion models in medical imaging: A comprehensive survey",
-        "综合领域 BM25 · 第 31 位"
-      ]
-    },
-    {
-      "id": "d9bb8f738dd3f45c1beb",
-      "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
-      "url": "https://arxiv.org/abs/2612.36356",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
+      "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
       "origin": "arxiv · 跨模态影像表征",
-      "zhTitle": "GPT-6.3 Astra是否终止了医疗成像中任务特定模型的光环? 跨多种任务和数据集的经验研究",
-      "lead": "",
+      "zhTitle": "自我监督PET/CT 代表性学习的解剖-分子-分子对齐",
+      "lead": "明确调整是否有利于PET/CT代表性学习，目前还不清楚。",
       "cue": "",
-      "basis": "暂无可用摘要节选",
-      "matches": [
-        "arxiv 检索词 · multimodal medical imaging",
-        "BM25 命中 image、imaging、medical、multimodal、segmentation",
-        "E5 题意相近 · Deep learning for multi-modal medical image segmentation: a survey and comparative study",
-        "综合领域 BM25 · 第 13 位"
-      ]
-    },
-    {
-      "id": "6a6762ad7f52812915a7",
-      "title": "Multimodal and Multiregional Radiomics with Artificial Intelligence in Breast Cancer: A Narrative Review of Clinical Applications, Evidence Maturity and Translational Barriers.",
-      "url": "https://doi.org/10.2147/bctt.s651880",
-      "year": 2026,
-      "venue": "Breast cancer (Dove Medical Press)",
-      "lane": "focus",
-      "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
-      "origin": "europepmc · 疗效评价与生存预测",
-      "zhTitle": "",
-      "lead": "",
-      "cue": "",
-      "basis": "中文题名待核对 · 摘要节选待核对",
-      "matches": [
-        "europepmc 检索词 · imaging survival prediction",
-        "BM25 命中 imaging、radiomics、recurrence、response、risk",
-        "E5 主题近邻 · 疗效评价与生存预测",
-        "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
-        "综合领域 BM25 · 第 11 位"
-      ]
-    },
-    {
-      "id": "7a0b38df51088e9ab307",
-      "title": "Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT",
-      "url": "https://arxiv.org/abs/2612.34024",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "learn",
-      "question": "怎样评估两幅图像中相应结构的对齐程度，以及没有可靠对应的区域？",
-      "origin": "arxiv · 图像配准与对应关系",
-      "zhTitle": "保留引力，移动体体：用于纵向PSMA PET/CT的量-量-量- 保存深度注册",
-      "lead": "我们提议为这项任务建立一个保护损害登记框架，并在2026年PSMAReg的“学习2Reg 2026”挑战中加以评估。",
-      "cue": "对齐误差测在整体轮廓上，还是测在真正需要对应的局部位置？",
       "basis": "摘要节选 · 机器翻译，待核对",
       "matches": [
-        "BM25 命中 alignment、consistency、deformable、deformation、registration",
-        "E5 主题近邻 · 图像配准与对应关系",
+        "BM25 命中 cross、ct、image、lesions、modal",
+        "E5 主题近邻 · 跨模态影像表征",
         "由来源独立扫描发现",
-        "综合领域 BM25 · 第 7 位"
+        "综合领域 BM25 · 第 8 位"
       ]
     },
     {
@@ -266,7 +304,7 @@
       "year": 2026,
       "venue": "European journal of radiology",
       "lane": "focus",
-      "question": "比较多次检查时，怎样区分病灶的真实变化、漏检和匹配错误？",
+      "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
       "origin": "europepmc · 纵向影像与病灶变化",
       "zhTitle": "使用RECIST 1.1和PERCIST:呼吁提交双重时限报告，对美甲乳腺癌进行成象反应评估。",
       "lead": "这一差异表明，进展相对于基线或nadir是界定的，而临床解释往往依赖间距变化。",
@@ -275,87 +313,7 @@
       "matches": [
         "BM25 命中 change、imaging、longitudinal、prior、progression",
         "E5 主题近邻 · 纵向影像与病灶变化",
-        "综合领域 BM25 · 第 22 位"
-      ]
-    },
-    {
-      "id": "2b9855b7b3a803c5b5d9",
-      "title": "Evidence-Constrained Latent Energy Decoding for Biomedical Hallucination Mitigation in Multimodal Large Language Models",
-      "url": "https://arxiv.org/abs/2612.43188",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
-      "origin": "arxiv · 影像报告生成与事实核查",
-      "zhTitle": "以具有证据的、经过证据的、用于在多模式大语言模型中减少生物医学幻觉的低温能源标记",
-      "lead": "我们提议采用证据-证据-证据-临界能源解密(ECLED),这是生物医学多功能、低能、低能、高能、低能和低能模型的无培训幻觉缓解框架。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 accuracy、errors、generation、grounding、hallucination",
-        "E5 主题近邻 · 影像报告生成与事实核查",
-        "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 8 位"
-      ]
-    },
-    {
-      "id": "d093d739e797895f1763",
-      "title": "Radiomics in PSMA-PET imaging for prostate cancer: challenges and future directions toward multimodal artificial intelligence.",
-      "url": "https://doi.org/10.1186/s41824-026-00349-w",
-      "year": 2026,
-      "venue": "EJNMMI reports",
-      "lane": "focus",
-      "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
-      "origin": "europepmc · 疗效评价与生存预测",
-      "zhTitle": "",
-      "lead": "",
-      "cue": "",
-      "basis": "中文题名待核对 · 暂无可用摘要节选",
-      "matches": [
-        "europepmc 检索词 · imaging survival prediction",
-        "BM25 命中 biomarker、imaging、radiomics、response、risk",
-        "E5 主题近邻 · 疗效评价与生存预测",
-        "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
-        "综合领域 BM25 · 第 16 位"
-      ]
-    },
-    {
-      "id": "268f70fda396768098e2",
-      "title": "JEPGeR: Joint-Embedding Prediction for 3D Fetal Brain MRI Generation from Radiology Reports",
-      "url": "https://arxiv.org/abs/2612.44194",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
-      "origin": "arxiv · 影像报告生成与事实核查",
-      "zhTitle": "",
-      "lead": "然而，由于获取方面的挑战、数据共享限制和临床覆盖面有限，具有代表性的三维(3D)数据集仍然很少。",
-      "cue": "",
-      "basis": "中文题名待核对 · 摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "arxiv 检索词 · radiology report generation",
-        "BM25 命中 accuracy、findings、generation、radiology、report",
-        "综合领域 BM25 · 第 6 位"
-      ]
-    },
-    {
-      "id": "52d5a226f6a4dbd04577",
-      "title": "Anatomical-Metabolic Alignment for Self-Supervised PET/CT Representation Learning",
-      "url": "https://arxiv.org/abs/2612.42333",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
-      "origin": "arxiv · 跨模态影像表征",
-      "zhTitle": "自我监督PET/CT 代表性学习的解剖-分子-分子对齐",
-      "lead": "明确调整是否有利于PET/CT代表性学习，目前还不清楚。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 cross、image、lesions、modal、representation",
-        "E5 主题近邻 · 跨模态影像表征",
-        "由来源独立扫描发现",
-        "综合领域 BM25 · 第 12 位"
+        "综合领域 BM25 · 第 23 位"
       ]
     },
     {
@@ -365,7 +323,7 @@
       "year": 2026,
       "venue": "arXiv",
       "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
       "origin": "arxiv · 影像报告生成与事实核查",
       "zhTitle": "迅速生成放射报告可视地面和解释",
       "lead": "我们评价IU X-Ray的报告生成情况，报告生成和依据一个特殊部分PadEst-GR。",
@@ -380,13 +338,72 @@
       ]
     },
     {
+      "id": "d9bb8f738dd3f45c1beb",
+      "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
+      "url": "https://arxiv.org/abs/2612.36356",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
+      "origin": "arxiv · 跨模态影像表征",
+      "zhTitle": "GPT-6.3 Astra是否终止了医疗成像中任务特定模型的光环? 跨多种任务和数据集的经验研究",
+      "lead": "",
+      "cue": "",
+      "basis": "暂无可用摘要节选",
+      "matches": [
+        "arxiv 检索词 · multimodal medical imaging",
+        "BM25 命中 image、imaging、medical、multimodal、segmentation",
+        "E5 主题近邻 · 跨模态影像表征",
+        "综合领域 BM25 · 第 14 位"
+      ]
+    },
+    {
+      "id": "2b9855b7b3a803c5b5d9",
+      "title": "Evidence-Constrained Latent Energy Decoding for Biomedical Hallucination Mitigation in Multimodal Large Language Models",
+      "url": "https://arxiv.org/abs/2612.43188",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
+      "origin": "arxiv · 影像报告生成与事实核查",
+      "zhTitle": "以具有证据的、经过证据的、用于在多模式大语言模型中减少生物医学幻觉的低温能源标记",
+      "lead": "我们提议采用证据-证据-证据-临界能源解密(ECLED),这是生物医学多功能、低能、低能、高能、低能和低能模型的无培训幻觉缓解框架。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 accuracy、errors、generation、grounding、hallucination",
+        "E5 主题近邻 · 影像报告生成与事实核查",
+        "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
+        "综合领域 BM25 · 第 12 位"
+      ]
+    },
+    {
+      "id": "c4f530b40aeada9ff9fe",
+      "title": "Artificial intelligence in pediatric oncology imaging: current applications, challenges, and future perspectives.",
+      "url": "https://doi.org/10.1007/s12519-026-01137-z",
+      "year": 2026,
+      "venue": "World journal of pediatrics : WJP",
+      "lane": "focus",
+      "question": "影像组学如何预测疗效或生存结局？哪些结果已在独立人群中验证？",
+      "origin": "europepmc · 疗效评价与生存预测",
+      "zhTitle": "幼儿学肿瘤成像方面的人工智能：当前应用、挑战和未来前景。",
+      "lead": "然而，临床翻译仍然有限。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "europepmc 检索词 · imaging treatment response",
+        "BM25 命中 imaging、oncology、radiomics、recurrence、response",
+        "综合领域 BM25 · 第 20 位"
+      ]
+    },
+    {
       "id": "534daa0e6651f65db801",
       "title": "Large-scale clinical validation of a large language model-driven embodied intelligence system for autonomous robotic ultrasound.",
       "url": "https://doi.org/10.1038/s41551-026-01856-8",
       "year": 2026,
       "venue": "Nat Biomed Eng",
       "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
       "origin": "europepmc · 影像报告生成与事实核查",
       "zhTitle": "大规模临床验证一个大语言模型驱动的自动机器人超声波集成情报系统。",
       "lead": "超声波检查受到依赖操作者的获取和解释的限制，限制了可扩展性和一致性。",
@@ -397,146 +414,168 @@
         "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
         "重点来源 · Nat Biomed Eng",
         "由来源独立扫描发现",
-        "综合领域 BM25 · 第 15 位"
-      ]
-    },
-    {
-      "id": "954758c41d9422f8ba34",
-      "title": "Disease Foundation",
-      "url": "https://arxiv.org/abs/2612.41372",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
-      "origin": "arxiv · 影像报告生成与事实核查",
-      "zhTitle": "疾病基金会基金会",
-      "lead": "医疗成像的视觉语言模型主要是通过对比学习，将图像与放射报告相匹配的培训。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "arxiv 检索词 · radiology report generation",
-        "BM25 命中 generation、radiology、report",
-        "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 9 位"
+        "综合领域 BM25 · 第 16 位"
       ]
     }
   ],
   "scope": {
     "version": 2,
     "semantic": true,
+    "broad": "medical imaging radiology mri ct radiography ultrasound image synthesis report generation longitudinal registration diffeomorphic lesion treatment response survival analysis anatomical biomarker reconstruction computed tomography progression segmentation vision language multimodal visual grounding benchmark evaluation agent agents dataset interoperability harmonization clinical data representation learning external validation hallucination world model reasoning video generation flow matching domain generalization scientific discovery",
     "methods": [
       "近 14 天 · BM25 综合词和分主题并行",
-      "领域直搜 · 33/33 次成功，去重前 263 条",
-      "补充词 · 18/18 次成功，去重前 192 条",
+      "领域直搜 · 42/42 次成功，去重前 304 条",
+      "补充词 · 30/30 次成功，去重前 286 条",
       "重点来源 · 7/7 次成功，去重前 231 条",
-      "相似论文 · 8/8 次成功，去重前 10 条",
-      "施引论文 · 4/4 次成功，去重前 4 条"
+      "相似论文 · 8/8 次成功，去重前 13 条",
+      "施引论文 · 4/4 次成功，去重前 0 条"
     ],
     "counts": {
-      "raw": 700,
-      "merged": 592,
+      "raw": 834,
+      "merged": 680,
       "shortlist": 40,
       "selected": 20
     },
     "topics": [
       {
         "topic": "跨模态影像表征",
-        "question": "联合使用不同模态的影像后，哪些结构或病灶更容易辨认，哪些仍会漏掉？",
+        "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
         "kind": "综述",
-        "source": "Deep learning for multi-modal medical image segmentation: a survey and comparative study",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/41082044/",
-        "query": "multimodal medical imaging",
-        "lane": "focus"
+        "source": "A comprehensive review of techniques, algorithms, advancements, challenges, and clinical applications of multi-modal medical image fusion for improved diagnosis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40946521/",
+        "query": "multimodal medical imaging / multimodal image fusion",
+        "lane": "focus",
+        "terms": "medical imaging multimodal fusion representation segmentation cross modal image features anatomy lesions MRI CT PET SPECT ultrasound"
       },
       {
         "topic": "纵向影像与病灶变化",
-        "question": "比较多次检查时，怎样区分病灶的真实变化、漏检和匹配错误？",
+        "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
         "kind": "综述",
         "source": "Comparative reasoning in radiology artificial intelligence: longitudinal and reference-case approaches",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42969407/",
         "query": "longitudinal imaging lesions",
-        "lane": "focus"
+        "lane": "focus",
+        "terms": "longitudinal imaging progression temporal change followup serial prior scans tracking lesion matching detection"
       },
       {
         "topic": "疗效评价与生存预测",
-        "question": "哪些影像信息能预测治疗反应或生存结局，研究在哪些人群中验证了这些预测？",
+        "question": "影像组学如何预测疗效或生存结局？哪些结果已在独立人群中验证？",
         "kind": "综述",
         "source": "Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33349519/",
         "query": "imaging treatment response / imaging survival prediction",
-        "lane": "focus"
+        "lane": "focus",
+        "terms": "imaging radiomics treatment response survival outcome recurrence prognosis risk stratification biomarker oncology"
       },
       {
         "topic": "影像报告生成与事实核查",
-        "question": "自动生成的影像报告中，哪些发现可以回到原图核实，哪些存在漏报或误报？",
+        "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
         "kind": "综述",
         "source": "Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42715525/",
         "query": "radiology report generation",
-        "lane": "focus"
+        "lane": "focus",
+        "terms": "radiology report generation radiologist factual accuracy hallucination omission errors findings impression grounding"
+      },
+      {
+        "topic": "医学视觉语言模型与评测",
+        "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
+        "kind": "范围综述",
+        "source": "Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43096762/",
+        "query": "medical vision language / vision language models",
+        "lane": "learn",
+        "terms": "medical radiology vision language models multimodal evaluation benchmark grounding localization image reliance robustness calibration confidence safety"
+      },
+      {
+        "topic": "医学视觉语言模型的幻觉与报告错误",
+        "question": "生成报告里有哪些事实错误，简单与复杂病例的错误情况有何不同？",
+        "kind": "叙述综述",
+        "source": "Vision-language models in diagnostic imaging: review of technical advances, clinical validation, and practical deployment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41483727/",
+        "query": "radiology hallucination / medical hallucinations",
+        "lane": "focus",
+        "terms": "medical imaging vision language radiology hallucination hallucinations factual errors reporting omission findings accuracy validation complex cases"
       },
       {
         "topic": "图像配准与对应关系",
-        "question": "怎样评估两幅图像中相应结构的对齐程度，以及没有可靠对应的区域？",
+        "question": "不同配准方法用什么指标衡量对应关系，怎样描述匹配的不确定性？",
         "kind": "综述",
         "source": "A survey on deep learning in medical image registration: New technologies, uncertainty, evaluation metrics, and beyond",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39612808/",
         "query": "medical image registration / dense visual correspondence",
-        "lane": "learn"
-      },
-      {
-        "topic": "医学视觉语言模型与评测",
-        "question": "评价视觉语言模型时，如何分别衡量回答的正确性和相关影像区域的定位能力？",
-        "kind": "原始研究",
-        "source": "Knowledge to Sight: Reasoning over Visual Attributes via Knowledge Decomposition for Abnormality Grounding",
-        "url": "https://openaccess.thecvf.com/content/WACV2026/papers/Li_Knowledge_to_Sight_Reasoning_over_Visual_Attributes_via_Knowledge_Decomposition_WACV_2026_paper.pdf",
-        "query": "medical vision language / vision language models",
-        "lane": "learn"
+        "lane": "learn",
+        "terms": "registration correspondence alignment matching multimodal anatomical deformation deformable landmarks consistency uncertainty"
       },
       {
         "topic": "影像生成与重建",
-        "question": "合成或重建的影像能否保留原始检查中的关键结构和异常？",
+        "question": "生成和重建影像的方法如何评价图像质量和适用范围？",
         "kind": "综述",
         "source": "Diffusion models in medical imaging: A comprehensive survey",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37295311/",
         "query": "medical image synthesis / image generation diffusion",
-        "lane": "learn"
+        "lane": "learn",
+        "terms": "medical imaging synthesis reconstruction generative translation diffusion flow matching consistency fidelity artifacts"
       },
       {
         "topic": "数据集与外部验证",
-        "question": "换到另一家医院或独立数据集后，影像指标还能提供多少额外信息？",
-        "kind": "综述",
-        "source": "Imaging biomarker roadmap for cancer studies",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/27725679/",
+        "question": "医院、扫描仪或样本人群变化后，内部验证与外部验证之间的性能差距有多大？",
+        "kind": "系统综述",
+        "source": "Assessing the generalizability of artificial intelligence in radiology: a systematic review of performance across different clinical settings",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41377327/",
         "query": "imaging external validation / medical imaging dataset",
-        "lane": "learn"
+        "lane": "learn",
+        "terms": "imaging dataset external validation multicenter prospective generalization cohort annotation reproducibility clinical utility reader study"
       },
       {
-        "topic": "智能体与交互环境",
-        "question": "如何在真实或模拟环境中检查智能体完成了哪些步骤，最终产物是否符合要求？",
-        "kind": "基准",
-        "source": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
-        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
-        "query": "computer agents benchmark / multimodal agents",
-        "lane": "wander"
+        "topic": "定量影像的重复性与再现性",
+        "question": "同一条件重复测量的波动有多大？更换扫描仪或采集条件以后还能复现吗？",
+        "kind": "综述",
+        "source": "Quantitative imaging biomarkers: a review of statistical methods for technical performance assessment",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24919831/",
+        "query": "quantitative imaging repeatability / imaging biomarker reproducibility",
+        "lane": "learn",
+        "terms": "quantitative imaging biomarkers repeatability reproducibility measurement precision variability test retest scanner protocol bias"
+      },
+      {
+        "topic": "数字病理与全切片评价",
+        "question": "如何选择病例、分开开发集与验证集，并用病理参考标准评估全切片诊断表现？",
+        "kind": "系统综述与荟萃分析",
+        "source": "Artificial intelligence in digital pathology: a systematic review and meta-analysis of diagnostic test accuracy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38704465/",
+        "query": "digital pathology AI / whole slide pathology",
+        "lane": "learn",
+        "terms": "digital pathology computational histopathology whole slide imaging WSI diagnostic accuracy validation bias patient selection reference standard"
+      },
+      {
+        "topic": "智能体的工具使用与评测",
+        "question": "智能体接入了哪些工具，评测覆盖哪些执行环节、安全风险和实际结局？",
+        "kind": "范围综述",
+        "source": "Multimodal artificial intelligence agents in healthcare: a scoping review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43073317/",
+        "query": "medical agents evaluation / multimodal agents",
+        "lane": "wander",
+        "terms": "agents multimodal clinical workflows planning tools execution evaluation reliability safety validation environment benchmark trajectory"
       },
       {
         "topic": "数据标准与复用",
-        "question": "不同来源的数据合并使用前，需要统一哪些字段、单位和时间定义？",
-        "kind": "其他",
-        "source": "The FAIR Guiding Principles for scientific data management and stewardship",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/26978244/",
+        "question": "不同数据标准如何互转，在跨机构交换数据时分别有哪些限制？",
+        "kind": "系统综述",
+        "source": "Common data models and data standards for tabular health data: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41233809/",
         "query": "data interoperability standards",
-        "lane": "wander"
+        "lane": "wander",
+        "terms": "scientific biomedical data metadata harmonization interoperability standards reuse datasets quality FAIR schema terminology"
       },
       {
         "topic": "通用视觉与视频生成",
-        "question": "如何分开评估生成视频中运动是否流畅、同一对象的身份和外观是否保持一致？",
-        "kind": "基准",
-        "source": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
-        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Huang_VBench_Comprehensive_Benchmark_Suite_for_Video_Generative_Models_CVPR_2024_paper.pdf",
+        "question": "生成视频的单帧质量和时间一致性分别如何评价？",
+        "kind": "综述",
+        "source": "Text-to-video generators: a comprehensive survey",
+        "url": "https://doi.org/10.1186/s40537-025-01314-3",
         "query": "video generation consistency",
-        "lane": "wander"
+        "lane": "wander",
+        "terms": "video generation world models dynamics tracking prediction temporal consistency motion identity coherence reasoning"
       }
     ]
   }
