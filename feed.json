@@ -2,9 +2,9 @@
   "date": "2026-12-30",
   "demo": false,
   "sources": [
-    "europepmc 29/29 · 194 条",
+    "europepmc 29/29 · 198 条",
     "crossref 27/27 · 269 条",
-    "arxiv 27/27 · 358 条",
+    "arxiv 27/27 · 363 条",
     "pubmed 4/4 · 0 条",
     "semanticscholar 4/4 · 13 条"
   ],
@@ -110,7 +110,7 @@
         "BM25 命中 findings、generation、radiology、report",
         "E5 主题近邻 · 影像报告生成与事实核查",
         "题名词重合 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 3 位"
+        "综合领域 BM25 · 第 4 位"
       ]
     },
     {
@@ -132,7 +132,7 @@
         "BM25 命中 evaluation、grounding、image、language、medical",
         "E5 主题近邻 · 医学视觉语言模型与评测",
         "E5 题意相近 · Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
-        "综合领域 BM25 · 第 4 位"
+        "综合领域 BM25 · 第 3 位"
       ]
     },
     {
@@ -152,7 +152,7 @@
         "europepmc 检索词 · quantitative imaging repeatability",
         "BM25 命中 imaging、precision、quantitative、repeatability、variability",
         "E5 题意相近 · Quantitative imaging biomarkers: a review of statistical methods for technical performance assessment",
-        "综合领域 BM25 · 第 13 位"
+        "综合领域 BM25 · 第 9 位"
       ]
     },
     {
@@ -173,7 +173,7 @@
         "BM25 命中 imaging、radiomics、recurrence、response、risk",
         "E5 主题近邻 · 疗效评价与生存预测",
         "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
-        "综合领域 BM25 · 第 10 位"
+        "综合领域 BM25 · 第 8 位"
       ]
     },
     {
@@ -194,7 +194,29 @@
         "E5 主题近邻 · 纵向影像与病灶变化",
         "重点来源 · IEEE Trans Med Imaging",
         "由来源独立扫描发现",
-        "综合领域 BM25 · 第 11 位"
+        "综合领域 BM25 · 第 13 位"
+      ]
+    },
+    {
+      "id": "9acd4e3a85f25be14aaa",
+      "title": "Region-Weighted Full-Volume 3D Regression for Medical Image Translation Across Contrast, Modality, and Sequence",
+      "url": "https://arxiv.org/abs/2612.46702",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "生成和重建影像的方法如何评价图像质量和适用范围？",
+      "origin": "arxiv · 影像生成与重建",
+      "zhTitle": "区域-加权全卷 3D 医学图像翻译跨对比、模式和序列的反向",
+      "lead": "我们提议一个区域加权的3D医学图像翻译框架，旨在适应各种翻译任务，包括对比、方式和顺序翻译。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "arxiv 检索词 · medical image synthesis",
+        "BM25 命中 diffusion、flow、image、imaging、medical",
+        "E5 主题近邻 · 影像生成与重建",
+        "E5 题意相近 · Diffusion models in medical imaging: A comprehensive survey",
+        "由来源独立扫描发现",
+        "综合领域 BM25 · 第 38 位"
       ]
     },
     {
@@ -232,28 +254,7 @@
       "matches": [
         "BM25 命中 alignment、consistency、deformable、deformation、registration",
         "E5 主题近邻 · 图像配准与对应关系",
-        "由来源独立扫描发现",
         "综合领域 BM25 · 第 7 位"
-      ]
-    },
-    {
-      "id": "954758c41d9422f8ba34",
-      "title": "Disease Foundation",
-      "url": "https://arxiv.org/abs/2612.41372",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "learn",
-      "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
-      "origin": "arxiv · 医学视觉语言模型与评测",
-      "zhTitle": "疾病基金会基金会",
-      "lead": "医疗成像的视觉语言模型主要是通过对比学习，将图像与放射报告相匹配的培训。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 image、language、localization、medical、models",
-        "E5 主题近邻 · 医学视觉语言模型与评测",
-        "E5 题意相近 · Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
-        "综合领域 BM25 · 第 9 位"
       ]
     },
     {
@@ -274,7 +275,46 @@
         "BM25 命中 biomarker、imaging、radiomics、recurrence、response",
         "E5 主题近邻 · 疗效评价与生存预测",
         "E5 题意相近 · Radiomics for the Prediction of Treatment Outcome and Survival in Patients With Colorectal Cancer: A Systematic Review",
-        "综合领域 BM25 · 第 17 位"
+        "综合领域 BM25 · 第 15 位"
+      ]
+    },
+    {
+      "id": "954758c41d9422f8ba34",
+      "title": "Disease Foundation",
+      "url": "https://arxiv.org/abs/2612.41372",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "learn",
+      "question": "回答正确时，哪些对照能检查模型是否依赖了图像？输入变化时结果是否稳定？",
+      "origin": "arxiv · 医学视觉语言模型与评测",
+      "zhTitle": "疾病基金会基金会",
+      "lead": "医疗成像的视觉语言模型主要是通过对比学习，将图像与放射报告相匹配的培训。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 image、language、localization、medical、models",
+        "E5 主题近邻 · 医学视觉语言模型与评测",
+        "E5 题意相近 · Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist",
+        "综合领域 BM25 · 第 11 位"
+      ]
+    },
+    {
+      "id": "0067e24438fb5b6ca45b",
+      "title": "Imaging response assessment in metastatic breast cancer using RECIST 1.1 and PERCIST: A call for dual time-frame reporting.",
+      "url": "https://doi.org/10.1016/j.ejrad.2026.113407",
+      "year": 2026,
+      "venue": "European journal of radiology",
+      "lane": "focus",
+      "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
+      "origin": "europepmc · 纵向影像与病灶变化",
+      "zhTitle": "使用RECIST 1.1和PERCIST:呼吁提交双重时限报告，对美甲乳腺癌进行成象反应评估。",
+      "lead": "这一差异表明，进展相对于基线或nadir是界定的，而临床解释往往依赖间距变化。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "BM25 命中 change、imaging、longitudinal、prior、progression",
+        "E5 主题近邻 · 纵向影像与病灶变化",
+        "综合领域 BM25 · 第 24 位"
       ]
     },
     {
@@ -294,67 +334,7 @@
         "BM25 命中 cross、ct、image、lesions、modal",
         "E5 主题近邻 · 跨模态影像表征",
         "由来源独立扫描发现",
-        "综合领域 BM25 · 第 8 位"
-      ]
-    },
-    {
-      "id": "0067e24438fb5b6ca45b",
-      "title": "Imaging response assessment in metastatic breast cancer using RECIST 1.1 and PERCIST: A call for dual time-frame reporting.",
-      "url": "https://doi.org/10.1016/j.ejrad.2026.113407",
-      "year": 2026,
-      "venue": "European journal of radiology",
-      "lane": "focus",
-      "question": "纵向影像比较中，既往检查怎样提供参照，研究如何评估对变化的判断？",
-      "origin": "europepmc · 纵向影像与病灶变化",
-      "zhTitle": "使用RECIST 1.1和PERCIST:呼吁提交双重时限报告，对美甲乳腺癌进行成象反应评估。",
-      "lead": "这一差异表明，进展相对于基线或nadir是界定的，而临床解释往往依赖间距变化。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "BM25 命中 change、imaging、longitudinal、prior、progression",
-        "E5 主题近邻 · 纵向影像与病灶变化",
-        "综合领域 BM25 · 第 23 位"
-      ]
-    },
-    {
-      "id": "5827af555171807aaa00",
-      "title": "Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation",
-      "url": "https://arxiv.org/abs/2612.41567",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
-      "origin": "arxiv · 影像报告生成与事实核查",
-      "zhTitle": "迅速生成放射报告可视地面和解释",
-      "lead": "我们评价IU X-Ray的报告生成情况，报告生成和依据一个特殊部分PadEst-GR。",
-      "cue": "",
-      "basis": "摘要节选 · 机器翻译，待核对",
-      "matches": [
-        "arxiv 检索词 · radiology report generation",
-        "BM25 命中 findings、generation、grounding、radiology、report",
-        "E5 主题近邻 · 影像报告生成与事实核查",
-        "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
-        "综合领域 BM25 · 第 25 位"
-      ]
-    },
-    {
-      "id": "d9bb8f738dd3f45c1beb",
-      "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
-      "url": "https://arxiv.org/abs/2612.36356",
-      "year": 2026,
-      "venue": "arXiv",
-      "lane": "focus",
-      "question": "不同影像模态的哪些信息能够互补，融合后怎样评价诊断表现？",
-      "origin": "arxiv · 跨模态影像表征",
-      "zhTitle": "GPT-6.3 Astra是否终止了医疗成像中任务特定模型的光环? 跨多种任务和数据集的经验研究",
-      "lead": "",
-      "cue": "",
-      "basis": "暂无可用摘要节选",
-      "matches": [
-        "arxiv 检索词 · multimodal medical imaging",
-        "BM25 命中 image、imaging、medical、multimodal、segmentation",
-        "E5 主题近邻 · 跨模态影像表征",
-        "综合领域 BM25 · 第 14 位"
+        "综合领域 BM25 · 第 10 位"
       ]
     },
     {
@@ -375,6 +355,27 @@
         "E5 主题近邻 · 影像报告生成与事实核查",
         "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
         "综合领域 BM25 · 第 12 位"
+      ]
+    },
+    {
+      "id": "5827af555171807aaa00",
+      "title": "Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation",
+      "url": "https://arxiv.org/abs/2612.41567",
+      "year": 2026,
+      "venue": "arXiv",
+      "lane": "focus",
+      "question": "自动生成报告的有效性、安全性和工作负担分别如何评估？",
+      "origin": "arxiv · 影像报告生成与事实核查",
+      "zhTitle": "迅速生成放射报告可视地面和解释",
+      "lead": "我们评价IU X-Ray的报告生成情况，报告生成和依据一个特殊部分PadEst-GR。",
+      "cue": "",
+      "basis": "摘要节选 · 机器翻译，待核对",
+      "matches": [
+        "arxiv 检索词 · radiology report generation",
+        "BM25 命中 findings、generation、grounding、radiology、report",
+        "E5 主题近邻 · 影像报告生成与事实核查",
+        "E5 题意相近 · Effectiveness, Safety, and Workflow Burden of Large Language Model-Based Medical Report Generation: Systematic Review",
+        "综合领域 BM25 · 第 26 位"
       ]
     },
     {
@@ -424,15 +425,15 @@
     "broad": "medical imaging radiology mri ct radiography ultrasound image synthesis report generation longitudinal registration diffeomorphic lesion treatment response survival analysis anatomical biomarker reconstruction computed tomography progression segmentation vision language multimodal visual grounding benchmark evaluation agent agents dataset interoperability harmonization clinical data representation learning external validation hallucination world model reasoning video generation flow matching domain generalization scientific discovery",
     "methods": [
       "近 14 天 · BM25 综合词和分主题并行",
-      "领域直搜 · 42/42 次成功，去重前 304 条",
-      "补充词 · 30/30 次成功，去重前 286 条",
-      "重点来源 · 7/7 次成功，去重前 231 条",
+      "领域直搜 · 42/42 次成功，去重前 308 条",
+      "补充词 · 30/30 次成功，去重前 288 条",
+      "重点来源 · 7/7 次成功，去重前 234 条",
       "相似论文 · 8/8 次成功，去重前 13 条",
       "施引论文 · 4/4 次成功，去重前 0 条"
     ],
     "counts": {
-      "raw": 834,
-      "merged": 680,
+      "raw": 843,
+      "merged": 696,
       "shortlist": 40,
       "selected": 20
     },
